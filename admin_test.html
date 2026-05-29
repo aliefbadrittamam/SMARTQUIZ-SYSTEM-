@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Test</title>
+  <style>
+    body{font-family:sans-serif;background:#0F0E17;color:#fff;padding:24px}
+    h1{color:#6C63FF;margin-bottom:16px}
+    .card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px;margin-bottom:16px}
+    .stat{font-size:2rem;font-weight:bold;color:#2CB67D}
+    button{background:#6C63FF;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;margin:4px}
+    button:hover{opacity:0.8}
+    #log{background:rgba(0,0,0,0.3);padding:12px;border-radius:8px;margin-top:16px;font-family:monospace;font-size:0.85rem;max-height:300px;overflow-y:auto;white-space:pre-wrap}
+    .error{color:#FF6B6B}
+    .success{color:#2CB67D}
+  </style>
+</head>
+<body>
+  <h1>Admin Dashboard - Test Mode</h1>
+  <p style="color:#A7A9BE">SessionID: <span id="sid">-</span></p>
+  
+  <div class="card">
+    <h3>System Statistics</h3>
+    <div id="stats">Loading...</div>
+  </div>
+
+  <div class="card">
+    <h3>Quick Actions</h3>
+    <button onclick="testGetUsers()">Get All Users</button>
+    <button onclick="testGetSoal()">Get All Soal</button>
+    <button onclick="testGetLogs()">Get Audit Logs</button>
+    <button onclick="doLogout()">Logout</button>
+  </div>
+
+  <div id="log">Console log will appear here...</div>
+
+  <script>
+    var sessionId = null;
+
+    google.script.url.getLocation(function(location) {
+      sessionId = location.parameter.sessionId || null;
+      document.getElementById('sid').textContent = sessionId || 'NONE';
+      if (sessionId) { loadDashboard(); }
+    });
+
+    function addLog(msg, type) {
+      var el = document.getElementById('log');
+      var cls = type === 'error' ? 'error' : type === 'success' ? 'success' : '';
+      el.innerHTML = '<span class="' + cls + '">[' + new Date().toLocaleTimeString() + '] ' + msg + '</span>\n' + el.innerHTML;
+    }
+
+    function loadDashboard() {
+      addLog('Calling getSystemStatistics with sessionId: ' + sessionId);
+      google.script.run
+        .withSuccessHandler(function(r) {
+          addLog('getSystemStatistics response: ' + JSON.stringify(r), r.success ? 'success' : 'error');
+          if (r.success) {
+            var d = r.data;
+            document.getElementById('stats').innerHTML = 
+              '<div class="stat">' + d.totalUsers + ' Users | ' + d.totalSoal + ' Soal | ' + d.totalUjian + ' Ujian | ' + d.totalHasil + ' Hasil</div>' +
+              '<p style="color:#A7A9BE;margin-top:8px">Roles: Admin=' + d.roleCounts.Admin + ' Guru=' + d.roleCounts.Guru + ' Pengawas=' + d.roleCounts.Pengawas + ' Siswa=' + d.roleCounts.Siswa + '</p>';
+          } else {
+            document.getElementById('stats').innerHTML = '<span class="error">Error: ' + r.message + '</span>';
+          }
+        })
+        .withFailureHandler(function(err) {
+          addLog('getSystemStatistics FAILED: ' + err.message, 'error');
+          document.getElementById('stats').innerHTML = '<span class="error">FAILED: ' + err.message + '</span>';
+        })
+        .getSystemStatistics(sessionId);
+    }
+
+    function testGetUsers() {
+      addLog('Calling getAllUsers...');
+      google.script.run
+        .withSuccessHandler(function(r) {
+          addLog('getAllUsers: ' + (r.success ? r.data.length + ' users found' : r.message), r.success ? 'success' : 'error');
+          if (r.success) {
+            var list = '';
+            for (var i = 0; i < r.data.length; i++) {
+              list += r.data[i].username + ' (' + r.data[i].role + ') - ' + r.data[i].fullName + '\n';
+            }
+            addLog('Users:\n' + list, 'success');
+          }
+        })
+        .withFailureHandler(function(err) { addLog('getAllUsers FAILED: ' + err.message, 'error'); })
+        .getAllUsers(sessionId, null);
+    }
+
+    function testGetSoal() {
+      addLog('Calling getAllSoalAdmin...');
+      google.script.run
+        .withSuccessHandler(function(r) {
+          addLog('getAllSoalAdmin: ' + (r.success ? r.data.length + ' soal found' : r.message), r.success ? 'success' : 'error');
+        })
+        .withFailureHandler(function(err) { addLog('getAllSoalAdmin FAILED: ' + err.message, 'error'); })
+        .getAllSoalAdmin(sessionId);
+    }
+
+    function testGetLogs() {
+      addLog('Calling getAuditTrail...');
+      google.script.run
+        .withSuccessHandler(function(r) {
+          addLog('getAuditTrail: ' + (r.success ? r.data.length + ' logs found' : r.message), r.success ? 'success' : 'error');
+        })
+        .withFailureHandler(function(err) { addLog('getAuditTrail FAILED: ' + err.message, 'error'); })
+        .getAuditTrail(sessionId, {});
+    }
+
+    function doLogout() {
+      google.script.run.withSuccessHandler(function() {
+        google.script.run.withSuccessHandler(function(url) {
+          window.open(url + '?page=login', '_top');
+        }).getWebAppUrl();
+      }).logout(sessionId);
+    }
+  </script>
+</body>
+</html>

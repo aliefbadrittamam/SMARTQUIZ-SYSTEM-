@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Quiz System - Guru Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root{--primary:#6C63FF;--accent:#FF6584;--bg:#0F0E17;--bg-card:rgba(255,255,255,0.05);--text:#FFFFFE;--text-sec:#A7A9BE;--border:rgba(255,255,255,0.1);--success:#2CB67D;--danger:#FF6B6B;--warning:#FFB347;--info:#4ECDC4}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .navbar-custom{background:rgba(15,14,23,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+    .navbar-brand{font-weight:700;font-size:1.2rem;color:var(--text)!important}.navbar-brand i{color:var(--success);margin-right:8px}
+    .nav-link{color:var(--text-sec)!important;font-size:0.9rem;padding:8px 16px!important;border-radius:10px;transition:all .3s}
+    .nav-link:hover,.nav-link.active{color:var(--text)!important;background:rgba(44,182,125,0.15)}
+    .user-badge{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:6px 14px;font-size:0.82rem;color:var(--text-sec)}
+    .main-content{padding:24px 0}
+    .page-title{font-size:1.5rem;font-weight:700;margin-bottom:24px}
+    .card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px}
+    .table-custom{color:var(--text);font-size:0.88rem}
+    .table-custom th{background:rgba(44,182,125,0.1);border-color:var(--border);font-weight:600;padding:12px 16px;white-space:nowrap}
+    .table-custom td{border-color:var(--border);padding:10px 16px;vertical-align:middle}
+    .table-custom tbody tr:hover{background:rgba(255,255,255,0.03)}
+    .btn-primary-custom{background:linear-gradient(135deg,var(--success),#229963);border:none;color:#fff;padding:8px 20px;border-radius:10px;font-size:0.88rem;font-weight:500;transition:all .3s;cursor:pointer}
+    .btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(44,182,125,0.3);color:#fff}
+    .btn-danger-custom{background:rgba(255,107,107,0.15);border:1px solid rgba(255,107,107,0.3);color:var(--danger);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-danger-custom:hover{background:var(--danger);color:#fff}
+    .btn-edit{background:rgba(78,205,196,0.15);border:1px solid rgba(78,205,196,0.3);color:var(--info);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-edit:hover{background:var(--info);color:#fff}
+    .btn-view{background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.3);color:var(--primary);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-view:hover{background:var(--primary);color:#fff}
+    .modal-content{background:var(--bg);border:1px solid var(--border);border-radius:16px;color:var(--text)}
+    .modal-header,.modal-footer{border-color:var(--border)}
+    .form-control,.form-select{background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;font-size:0.9rem}
+    .form-control:focus,.form-select:focus{background:rgba(44,182,125,0.08);border-color:var(--success);color:var(--text);box-shadow:0 0 0 3px rgba(44,182,125,0.15)}
+    .form-control::placeholder{color:var(--text-sec)}
+    .form-label{font-size:0.85rem;font-weight:500;color:var(--text-sec);margin-bottom:6px}
+    .section{display:none}.section.active{display:block}
+    .badge-pass{background:rgba(44,182,125,0.2);color:var(--success);font-size:0.75rem;padding:4px 10px;border-radius:8px}
+    .badge-fail{background:rgba(255,107,107,0.2);color:var(--danger);font-size:0.75rem;padding:4px 10px;border-radius:8px}
+    .stat-mini{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+    .stat-mini .val{font-size:1.4rem;font-weight:700}.stat-mini .lbl{font-size:0.78rem;color:var(--text-sec);margin-top:4px}
+    .filter-bar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+    .btn-close{filter:invert(1) grayscale(100%) brightness(200%)}
+    .fade-in{animation:fadeIn .3s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><i class="fas fa-chalkboard-teacher"></i> Smart Quiz System</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color:var(--border)"><i class="fas fa-bars" style="color:var(--text)"></i></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#" onclick="showSection('soal')"><i class="fas fa-list-check"></i> Bank Soal</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('ujian')"><i class="fas fa-file-lines"></i> Ujian</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('hasil')"><i class="fas fa-chart-bar"></i> Hasil</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <span class="user-badge"><i class="fas fa-chalkboard-teacher me-1"></i> <span id="guruName">Guru</span></span>
+          <button class="btn btn-outline-danger btn-sm" onclick="handleLogout()" style="border-radius:10px"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container main-content">
+    <!-- Soal -->
+    <div id="section-soal" class="section active fade-in">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h2 class="page-title mb-0"><i class="fas fa-list-check me-2" style="color:var(--success)"></i>Bank Soal</h2>
+        <button class="btn-primary-custom" onclick="showCreateSoalModal()"><i class="fas fa-plus me-1"></i> Tambah Soal</button>
+      </div>
+      <div class="card-custom p-0" style="overflow-x:auto">
+        <table class="table table-custom mb-0"><thead><tr><th>#</th><th>Mapel</th><th>Soal</th><th>Jawaban</th><th>Level</th><th>Poin</th><th>Aksi</th></tr></thead>
+        <tbody id="soalTableBody"><tr><td colspan="7" class="text-center py-4" style="color:var(--text-sec)">Memuat...</td></tr></tbody></table>
+      </div>
+    </div>
+    <!-- Ujian -->
+    <div id="section-ujian" class="section fade-in">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="page-title mb-0"><i class="fas fa-file-lines me-2" style="color:var(--info)"></i>Manajemen Ujian</h2>
+        <button class="btn-primary-custom" onclick="showCreateUjianModal()"><i class="fas fa-plus me-1"></i> Buat Ujian</button>
+      </div>
+      <div class="card-custom p-0" style="overflow-x:auto">
+        <table class="table table-custom mb-0"><thead><tr><th>Judul</th><th>Durasi</th><th>Soal</th><th>KKM</th><th>Aksi</th></tr></thead>
+        <tbody id="ujianTableBody"><tr><td colspan="5" class="text-center py-4" style="color:var(--text-sec)">Memuat...</td></tr></tbody></table>
+      </div>
+    </div>
+    <!-- Hasil -->
+    <div id="section-hasil" class="section fade-in">
+      <h2 class="page-title"><i class="fas fa-chart-bar me-2" style="color:var(--primary)"></i>Hasil Ujian</h2>
+      <div class="filter-bar"><select class="form-select" id="filterUjian" onchange="loadHasil()" style="max-width:300px"><option value="">Pilih Ujian</option></select></div>
+      <div class="row g-3 mb-3" id="hasilStats" style="display:none">
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="statTotal">0</div><div class="lbl">Peserta</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="statAvg">0%</div><div class="lbl">Rata-rata</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="statHigh">0%</div><div class="lbl">Tertinggi</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="statLow">0%</div><div class="lbl">Terendah</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="statPass" style="color:var(--success)">0</div><div class="lbl">Lulus</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><button class="btn-primary-custom btn-sm" onclick="exportCurrentUjian()"><i class="fas fa-download"></i> Export</button><div class="lbl mt-1">Excel</div></div></div>
+      </div>
+      <div class="card-custom p-0" style="overflow-x:auto">
+        <table class="table table-custom mb-0"><thead><tr><th>Siswa</th><th>Score</th><th>Persentase</th><th>Status</th><th>Pelanggaran</th><th>Waktu</th></tr></thead>
+        <tbody id="hasilTableBody"><tr><td colspan="6" class="text-center py-4" style="color:var(--text-sec)">Pilih ujian terlebih dahulu.</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <!-- Soal Modal -->
+  <div class="modal fade" id="soalModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="soalModalTitle">Tambah Soal</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editSoalId">
+      <div class="mb-3"><label class="form-label">Teks Soal *</label><textarea class="form-control" id="inputQuestion" rows="3"></textarea></div>
+      <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label">Opsi A *</label><input type="text" class="form-control" id="inputOptA"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Opsi B *</label><input type="text" class="form-control" id="inputOptB"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Opsi C</label><input type="text" class="form-control" id="inputOptC"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Opsi D</label><input type="text" class="form-control" id="inputOptD"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Opsi E</label><input type="text" class="form-control" id="inputOptE"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Jawaban Benar *</label><select class="form-select" id="inputCorrect"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-3"><label class="form-label">Mata Pelajaran *</label><input type="text" class="form-control" id="inputSubject"></div>
+        <div class="col-md-4 mb-3"><label class="form-label">Kesulitan</label><select class="form-select" id="inputDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+        <div class="col-md-4 mb-3"><label class="form-label">Poin</label><input type="number" class="form-control" id="inputPoints" value="10" min="1" max="100"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius:10px">Batal</button><button class="btn-primary-custom" onclick="saveSoal()">Simpan</button></div>
+  </div></div></div>
+  <!-- Ujian Modal -->
+  <div class="modal fade" id="ujianModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="ujianModalTitle">Buat Ujian</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editUjianId">
+      <div class="mb-3"><label class="form-label">Judul Ujian *</label><input type="text" class="form-control" id="inputUjianTitle"></div>
+      <div class="mb-3"><label class="form-label">Deskripsi</label><textarea class="form-control" id="inputUjianDesc" rows="2"></textarea></div>
+      <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label">Waktu Mulai</label><input type="datetime-local" class="form-control" id="inputStartDate"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Waktu Selesai</label><input type="datetime-local" class="form-control" id="inputEndDate"></div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-3"><label class="form-label">Durasi (menit) *</label><input type="number" class="form-control" id="inputDuration" value="60" min="1"></div>
+        <div class="col-md-4 mb-3"><label class="form-label">KKM (%)</label><input type="number" class="form-control" id="inputKKM" value="70" min="0" max="100"></div>
+        <div class="col-md-4 mb-3"><label class="form-label">Opsi</label>
+          <div class="form-check mt-2"><input type="checkbox" class="form-check-input" id="inputRandom" checked><label class="form-check-label" for="inputRandom" style="font-size:0.85rem;color:var(--text-sec)">Acak Soal</label></div>
+          <div class="form-check"><input type="checkbox" class="form-check-input" id="inputAntiCheat" checked><label class="form-check-label" for="inputAntiCheat" style="font-size:0.85rem;color:var(--text-sec)">Anti Cheat</label></div>
+        </div>
+      </div>
+      <div class="mb-3"><label class="form-label">Pilih Soal *</label><div id="soalCheckboxList" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:12px"></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius:10px">Batal</button><button class="btn-primary-custom" onclick="saveUjian()">Simpan</button></div>
+  </div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    var sessionId=null;
+    var allSoalData=[];
+
+    google.script.url.getLocation(function(location) {
+      sessionId = location.parameter.sessionId || null;
+      if (sessionId) { loadSoal(); }
+    });
+
+    function showSection(name){
+      document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
+      document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active')});
+      document.getElementById('section-'+name).classList.add('active');
+      if(event&&event.target){var link=event.target.closest('.nav-link');if(link)link.classList.add('active');}
+      if(name==='soal')loadSoal();if(name==='ujian')loadUjian();if(name==='hasil')loadUjianFilter();
+    }
+
+    function loadSoal(){
+      google.script.run.withSuccessHandler(function(r){
+        allSoalData=r.data||[];var tbody=document.getElementById('soalTableBody');
+        if(!r.success||allSoalData.length===0){tbody.innerHTML='<tr><td colspan="7" class="text-center py-4" style="color:var(--text-sec)">Belum ada soal.</td></tr>';return;}
+        var html='';for(var i=0;i<allSoalData.length;i++){var s=allSoalData[i];var dc=s.difficultyLevel==='Easy'?'var(--success)':s.difficultyLevel==='Hard'?'var(--danger)':'var(--warning)';
+          html+='<tr><td>'+(i+1)+'</td><td style="color:var(--success);font-weight:500">'+s.subject+'</td><td style="max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+s.questionText+'</td><td><strong style="color:var(--success)">'+s.correctAnswer+'</strong></td><td><span style="color:'+dc+'">'+s.difficultyLevel+'</span></td><td>'+s.points+'</td><td><button class="btn-edit me-1" onclick="editSoalById(\''+s.id+'\')"><i class="fas fa-edit"></i></button><button class="btn-danger-custom" onclick="deleteSoalConfirm(\''+s.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+        }tbody.innerHTML=html;
+      }).getSoalByGuru(sessionId);
+    }
+
+    function showCreateSoalModal(){
+      document.getElementById('soalModalTitle').textContent='Tambah Soal';document.getElementById('editSoalId').value='';
+      var ids=['inputQuestion','inputOptA','inputOptB','inputOptC','inputOptD','inputOptE','inputSubject'];
+      for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).value='';
+      document.getElementById('inputCorrect').value='A';document.getElementById('inputDifficulty').value='Medium';document.getElementById('inputPoints').value='10';
+      new bootstrap.Modal(document.getElementById('soalModal')).show();
+    }
+
+    function editSoalById(id){
+      var s=null;for(var i=0;i<allSoalData.length;i++){if(allSoalData[i].id===id){s=allSoalData[i];break;}}if(!s)return;
+      document.getElementById('soalModalTitle').textContent='Edit Soal';document.getElementById('editSoalId').value=id;
+      document.getElementById('inputQuestion').value=s.questionText;document.getElementById('inputOptA').value=s.optionA;
+      document.getElementById('inputOptB').value=s.optionB;document.getElementById('inputOptC').value=s.optionC||'';
+      document.getElementById('inputOptD').value=s.optionD||'';document.getElementById('inputOptE').value=s.optionE||'';
+      document.getElementById('inputCorrect').value=s.correctAnswer;document.getElementById('inputSubject').value=s.subject;
+      document.getElementById('inputDifficulty').value=s.difficultyLevel;document.getElementById('inputPoints').value=s.points;
+      new bootstrap.Modal(document.getElementById('soalModal')).show();
+    }
+
+    function saveSoal(){
+      var id=document.getElementById('editSoalId').value;
+      var data={questionText:document.getElementById('inputQuestion').value,optionA:document.getElementById('inputOptA').value,optionB:document.getElementById('inputOptB').value,optionC:document.getElementById('inputOptC').value,optionD:document.getElementById('inputOptD').value,optionE:document.getElementById('inputOptE').value,correctAnswer:document.getElementById('inputCorrect').value,subject:document.getElementById('inputSubject').value,difficultyLevel:document.getElementById('inputDifficulty').value,points:document.getElementById('inputPoints').value};
+      Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
+      var cb=function(r){Swal.close();if(r.success){bootstrap.Modal.getInstance(document.getElementById('soalModal')).hide();Swal.fire({icon:'success',title:'Berhasil',text:r.message,background:'#1a1a2e',color:'#fff',confirmButtonColor:'#2CB67D'});loadSoal();}else Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff'});};
+      if(id)google.script.run.withSuccessHandler(cb).updateSoal(sessionId,id,data);
+      else google.script.run.withSuccessHandler(cb).createSoal(sessionId,data);
+    }
+
+    function deleteSoalConfirm(id){
+      Swal.fire({title:'Hapus Soal?',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
+        if(r.isConfirmed)google.script.run.withSuccessHandler(function(res){if(res.success){Swal.fire({icon:'success',title:'Dihapus',background:'#1a1a2e',color:'#fff'});loadSoal();}else Swal.fire({icon:'error',title:'Gagal',text:res.message,background:'#1a1a2e',color:'#fff'});}).deleteSoal(sessionId,id);
+      });
+    }
+
+    function loadUjian(){
+      google.script.run.withSuccessHandler(function(r){
+        var tbody=document.getElementById('ujianTableBody');
+        if(!r.success||!r.data||r.data.length===0){tbody.innerHTML='<tr><td colspan="5" class="text-center py-4" style="color:var(--text-sec)">Belum ada ujian.</td></tr>';return;}
+        var html='';for(var i=0;i<r.data.length;i++){var u=r.data[i];
+          html+='<tr><td><strong>'+u.title+'</strong></td><td>'+u.durationMinutes+'m</td><td>'+u.soalCount+'</td><td>'+u.passingScorePercentage+'%</td><td><button class="btn-edit me-1" onclick="editUjianById(\''+u.id+'\')"><i class="fas fa-edit"></i></button><button class="btn-danger-custom" onclick="deleteUjianConfirm(\''+u.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+        }tbody.innerHTML=html;
+      }).getUjianByGuru(sessionId);
+    }
+
+    function showCreateUjianModal(){
+      document.getElementById('ujianModalTitle').textContent='Buat Ujian';document.getElementById('editUjianId').value='';
+      document.getElementById('inputUjianTitle').value='';document.getElementById('inputUjianDesc').value='';
+      document.getElementById('inputStartDate').value='';document.getElementById('inputEndDate').value='';
+      document.getElementById('inputDuration').value='60';document.getElementById('inputKKM').value='70';
+      document.getElementById('inputRandom').checked=true;document.getElementById('inputAntiCheat').checked=true;
+      google.script.run.withSuccessHandler(function(r){
+        var c=document.getElementById('soalCheckboxList');
+        if(!r.success||!r.data||r.data.length===0){c.innerHTML='<p style="color:var(--text-sec);font-size:0.85rem">Belum ada soal.</p>';return;}
+        var html='';for(var i=0;i<r.data.length;i++){var s=r.data[i];html+='<div class="form-check"><input type="checkbox" class="form-check-input soal-cb" value="'+s.id+'" id="cb-'+s.id+'"><label class="form-check-label" for="cb-'+s.id+'" style="font-size:0.85rem;color:var(--text-sec)">['+s.subject+'] '+s.questionText.substring(0,80)+'</label></div>';}
+        c.innerHTML=html;
+      }).getSoalByGuru(sessionId);
+      new bootstrap.Modal(document.getElementById('ujianModal')).show();
+    }
+
+    function editUjianById(id){showCreateUjianModal();}
+
+    function saveUjian(){
+      var checkboxes=document.querySelectorAll('.soal-cb:checked');var selectedSoal=[];
+      for(var i=0;i<checkboxes.length;i++)selectedSoal.push(checkboxes[i].value);
+      if(selectedSoal.length===0){Swal.fire({icon:'warning',title:'Pilih minimal 1 soal',background:'#1a1a2e',color:'#fff'});return;}
+      var data={title:document.getElementById('inputUjianTitle').value,description:document.getElementById('inputUjianDesc').value,startDatetime:document.getElementById('inputStartDate').value,endDatetime:document.getElementById('inputEndDate').value,durationMinutes:document.getElementById('inputDuration').value,passingScorePercentage:document.getElementById('inputKKM').value,soalIds:selectedSoal,randomOrder:document.getElementById('inputRandom').checked,antiCheatEnabled:document.getElementById('inputAntiCheat').checked};
+      Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
+      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success){bootstrap.Modal.getInstance(document.getElementById('ujianModal')).hide();Swal.fire({icon:'success',title:'Berhasil',text:r.message,background:'#1a1a2e',color:'#fff',confirmButtonColor:'#2CB67D'});loadUjian();}else Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff'});}).createUjian(sessionId,data);
+    }
+
+    function deleteUjianConfirm(id){
+      Swal.fire({title:'Hapus Ujian?',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
+        if(r.isConfirmed)google.script.run.withSuccessHandler(function(res){if(res.success){Swal.fire({icon:'success',title:'Dihapus',background:'#1a1a2e',color:'#fff'});loadUjian();}else Swal.fire({icon:'error',title:'Gagal',text:res.message,background:'#1a1a2e',color:'#fff'});}).deleteUjian(sessionId,id);
+      });
+    }
+
+    function loadUjianFilter(){
+      google.script.run.withSuccessHandler(function(r){
+        var sel=document.getElementById('filterUjian');sel.innerHTML='<option value="">Pilih Ujian</option>';
+        if(r.success&&r.data)for(var i=0;i<r.data.length;i++){var u=r.data[i];sel.innerHTML+='<option value="'+u.id+'">'+u.title+'</option>';}
+      }).getUjianByGuru(sessionId);
+    }
+
+    function loadHasil(){
+      var ujianId=document.getElementById('filterUjian').value;
+      if(!ujianId){document.getElementById('hasilStats').style.display='none';document.getElementById('hasilTableBody').innerHTML='<tr><td colspan="6" class="text-center py-4" style="color:var(--text-sec)">Pilih ujian.</td></tr>';return;}
+      google.script.run.withSuccessHandler(function(r){
+        if(!r.success)return;document.getElementById('hasilStats').style.display='flex';
+        var st=r.stats||{};document.getElementById('statTotal').textContent=st.total||0;
+        document.getElementById('statAvg').textContent=(st.average||0)+'%';document.getElementById('statHigh').textContent=(st.highest||0)+'%';
+        document.getElementById('statLow').textContent=(st.lowest||0)+'%';document.getElementById('statPass').textContent=st.passCount||0;
+        var tbody=document.getElementById('hasilTableBody');
+        if(!r.data||r.data.length===0){tbody.innerHTML='<tr><td colspan="6" class="text-center py-4" style="color:var(--text-sec)">Belum ada hasil.</td></tr>';return;}
+        var html='';for(var i=0;i<r.data.length;i++){var h=r.data[i];var sc=h.passFailStatus==='Pass'?'badge-pass':'badge-fail';
+          html+='<tr><td><strong>'+h.siswaName+'</strong><br><small style="color:var(--text-sec)">'+h.siswaUsername+'</small></td><td>'+h.score+'</td><td>'+h.percentage+'%</td><td><span class="'+sc+'">'+h.passFailStatus+'</span></td><td>'+(h.violationCount>0?'<span style="color:var(--danger)">'+h.violationCount+'</span>':'0')+'</td><td style="font-size:0.8rem">'+(h.submitTime?new Date(h.submitTime).toLocaleString('id-ID'):'-')+'</td></tr>';
+        }tbody.innerHTML=html;
+      }).getHasilByUjian(sessionId,ujianId);
+    }
+
+    function exportCurrentUjian(){
+      var ujianId=document.getElementById('filterUjian').value;if(!ujianId)return;
+      Swal.fire({title:'Mengexport...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
+      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success)Swal.fire({icon:'success',title:'Export Berhasil',html:'<a href="'+r.url+'" target="_blank" style="color:var(--success)">Buka File</a>',background:'#1a1a2e',color:'#fff'});else Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff'});}).exportHasilToExcel(sessionId,ujianId);
+    }
+
+    function handleLogout(){
+      Swal.fire({title:'Logout?',icon:'question',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
+        if(r.isConfirmed)google.script.run.withSuccessHandler(function(){google.script.run.withSuccessHandler(function(url){window.open(url+'?page=login','_top');}).getWebAppUrl();}).logout(sessionId);
+      });
+    }
+
+  </script>
+</body>
+</html>

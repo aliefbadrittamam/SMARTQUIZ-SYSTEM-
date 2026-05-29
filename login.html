@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Quiz System - Sistem Ujian Online">
+  <title>Smart Quiz System - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root{--primary:#6C63FF;--primary-dark:#5A52D5;--accent:#FF6584;--bg:#0F0E17;--text:#FFFFFE;--text-sec:#A7A9BE;--glass-bg:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.12);--success:#2CB67D}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+    .bg-animation{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden}
+    .bg-animation .circle{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.4;animation:float 20s infinite ease-in-out}
+    .bg-animation .circle:nth-child(1){width:400px;height:400px;background:var(--primary);top:-100px;left:-100px}
+    .bg-animation .circle:nth-child(2){width:300px;height:300px;background:var(--accent);bottom:-80px;right:-80px;animation-delay:-5s}
+    .bg-animation .circle:nth-child(3){width:250px;height:250px;background:#4ECDC4;top:50%;left:60%;animation-delay:-10s}
+    @keyframes float{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(50px,-50px) scale(1.1)}50%{transform:translate(-30px,30px) scale(0.9)}75%{transform:translate(40px,40px) scale(1.05)}}
+    .login-wrapper{position:relative;z-index:1;width:100%;max-width:440px;padding:20px}
+    .login-card{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:24px;padding:48px 40px;box-shadow:0 25px 60px rgba(0,0,0,0.4);transition:transform .3s,box-shadow .3s}
+    .login-card:hover{transform:translateY(-2px);box-shadow:0 30px 70px rgba(0,0,0,0.5)}
+    .brand-section{text-align:center;margin-bottom:36px}
+    .brand-icon{width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:20px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:32px;color:white;box-shadow:0 10px 30px rgba(108,99,255,0.3);animation:pulse-icon 3s infinite ease-in-out}
+    @keyframes pulse-icon{0%,100%{box-shadow:0 10px 30px rgba(108,99,255,0.3)}50%{box-shadow:0 10px 40px rgba(108,99,255,0.5)}}
+    .brand-title{font-size:1.6rem;font-weight:700;color:var(--text);letter-spacing:-0.5px}
+    .brand-subtitle{font-size:0.85rem;color:var(--text-sec);margin-top:4px}
+    .form-group{margin-bottom:20px}
+    .form-group label{display:block;font-size:0.82rem;font-weight:500;color:var(--text-sec);margin-bottom:8px}
+    .input-wrapper{position:relative}
+    .input-wrapper .input-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-sec);font-size:1rem;transition:color .3s}
+    .form-control-custom{width:100%;padding:14px 16px 14px 48px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:14px;color:var(--text);font-family:'Poppins',sans-serif;font-size:0.95rem;transition:all .3s;outline:none}
+    .form-control-custom::placeholder{color:rgba(255,255,255,0.25)}
+    .form-control-custom:focus{border-color:var(--primary);background:rgba(108,99,255,0.08);box-shadow:0 0 0 4px rgba(108,99,255,0.15)}
+    .password-toggle{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--text-sec);cursor:pointer;font-size:1rem;background:none;border:none;padding:4px}
+    .password-toggle:hover{color:var(--primary)}
+    .btn-login{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;border-radius:14px;color:white;font-family:'Poppins',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;position:relative;overflow:hidden}
+    .btn-login::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transition:left .5s}
+    .btn-login:hover::before{left:100%}
+    .btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(108,99,255,0.4)}
+    .btn-login:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+    .login-footer{text-align:center;margin-top:24px;font-size:0.78rem;color:var(--text-sec)}
+    @media(max-width:480px){.login-card{padding:36px 24px;border-radius:20px}.brand-title{font-size:1.4rem}}
+  </style>
+</head>
+<body>
+  <div class="bg-animation"><div class="circle"></div><div class="circle"></div><div class="circle"></div></div>
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-section">
+        <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h1 class="brand-title">Smart Quiz System</h1>
+        <p class="brand-subtitle">Computer-Based Testing Platform</p>
+      </div>
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <input type="text" id="username" class="form-control-custom" placeholder="Masukkan username" required>
+            <i class="fas fa-user input-icon"></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" class="form-control-custom" placeholder="Masukkan password" required>
+            <i class="fas fa-lock input-icon"></i>
+            <button type="button" class="password-toggle" id="togglePassword"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn-login" id="btnLogin"><i class="fas fa-sign-in-alt"></i><span>Masuk</span></button>
+      </form>
+      <div class="login-footer">&copy; 2024 Smart Quiz System &middot; Powered by Google Apps Script</div>
+    </div>
+  </div>
+  <script>
+    var loginForm = document.getElementById('loginForm');
+    var btnLogin = document.getElementById('btnLogin');
+    var togglePassword = document.getElementById('togglePassword');
+    var passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', function() {
+      var type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      this.querySelector('i').className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+    });
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value;
+      if (!username) { showError('Username tidak boleh kosong'); return; }
+      if (!password) { showError('Password tidak boleh kosong'); return; }
+      setLoading(true);
+      google.script.run.withSuccessHandler(onLoginSuccess).withFailureHandler(onLoginFailure).login(username, password);
+    });
+
+    function onLoginSuccess(result) {
+      setLoading(false);
+      if (result.success) {
+        Swal.fire({icon:'success',title:'Login Berhasil!',text:'Selamat datang, ' + result.fullName,timer:1500,timerProgressBar:true,showConfirmButton:false,background:'#1a1a2e',color:'#fff'}).then(function() {
+          var map = {Admin:'admin',Guru:'guru',Pengawas:'pengawas',Siswa:'siswa'};
+          var page = map[result.role] || 'login';
+          google.script.run
+            .withSuccessHandler(function(webAppUrl) {
+              var fullUrl = webAppUrl + '?page=' + page + '&sessionId=' + result.sessionId;
+              window.open(fullUrl, '_top');
+            })
+            .withFailureHandler(function(err) {
+              Swal.fire({icon:'error',title:'Redirect Error',text:err.message,background:'#1a1a2e',color:'#fff'});
+            })
+            .getWebAppUrl();
+        });
+      } else {
+        showError(result.message || 'Login gagal.');
+      }
+    }
+
+    function onLoginFailure(error) {
+      setLoading(false);
+      showError('Terjadi kesalahan sistem.');
+    }
+
+    function showError(message) {
+      Swal.fire({icon:'error',title:'Login Gagal',text:message,background:'#1a1a2e',color:'#fff',confirmButtonColor:'#6C63FF'});
+    }
+
+    function setLoading(loading) {
+      btnLogin.disabled = loading;
+      btnLogin.innerHTML = loading ? '<span class="spinner-border spinner-border-sm" role="status"></span> <span>Memproses...</span>' : '<i class="fas fa-sign-in-alt"></i> <span>Masuk</span>';
+    }
+  </script>
+</body>
+</html>

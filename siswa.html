@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Quiz System - Siswa Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root{--primary:#6C63FF;--bg:#0F0E17;--bg-card:rgba(255,255,255,0.05);--text:#FFFFFE;--text-sec:#A7A9BE;--border:rgba(255,255,255,0.1);--success:#2CB67D;--danger:#FF6B6B;--warning:#FFB347;--info:#4ECDC4;--accent:#FF6584}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .navbar-custom{background:rgba(15,14,23,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+    .navbar-brand{font-weight:700;font-size:1.2rem;color:var(--text)!important}.navbar-brand i{color:var(--warning);margin-right:8px}
+    .nav-link{color:var(--text-sec)!important;font-size:0.9rem;padding:8px 16px!important;border-radius:10px;transition:all .3s}
+    .nav-link:hover,.nav-link.active{color:var(--text)!important;background:rgba(255,179,71,0.15)}
+    .user-badge{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:6px 14px;font-size:0.82rem;color:var(--text-sec)}
+    .main-content{padding:24px 0}
+    .page-title{font-size:1.5rem;font-weight:700;margin-bottom:24px}
+    .section{display:none}.section.active{display:block}
+    .ujian-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px;transition:all .3s}
+    .ujian-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.3)}
+    .ujian-title{font-size:1.1rem;font-weight:600;margin-bottom:8px}
+    .ujian-meta{font-size:0.82rem;color:var(--text-sec);display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+    .ujian-meta span{display:flex;align-items:center;gap:4px}
+    .btn-start{background:linear-gradient(135deg,var(--warning),#E09A30);border:none;color:#fff;padding:8px 24px;border-radius:10px;font-size:0.88rem;font-weight:600;transition:all .3s;cursor:pointer}
+    .btn-start:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(255,179,71,0.4);color:#fff}
+    .btn-start:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+    .badge-status{font-size:0.75rem;padding:4px 10px;border-radius:8px;font-weight:500}
+    .badge-available{background:rgba(44,182,125,0.2);color:var(--success)}
+    .badge-completed{background:rgba(167,169,190,0.2);color:var(--text-sec)}
+    .badge-expired{background:rgba(255,107,107,0.2);color:var(--danger)}
+    .badge-pass{background:rgba(44,182,125,0.2);color:var(--success)}
+    .badge-fail{background:rgba(255,107,107,0.2);color:var(--danger)}
+    .card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px}
+    .table-custom{color:var(--text);font-size:0.88rem}
+    .table-custom th{background:rgba(255,179,71,0.1);border-color:var(--border);font-weight:600;padding:12px 16px}
+    .table-custom td{border-color:var(--border);padding:10px 16px;vertical-align:middle}
+    .table-custom tbody tr:hover{background:rgba(255,255,255,0.03)}
+    .stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center}
+    .stat-card .val{font-size:1.8rem;font-weight:700}.stat-card .lbl{font-size:0.78rem;color:var(--text-sec);margin-top:4px}
+    .fade-in{animation:fadeIn .3s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><i class="fas fa-user-graduate"></i> Smart Quiz System</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color:var(--border)"><i class="fas fa-bars" style="color:var(--text)"></i></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#" onclick="showSection('ujian')"><i class="fas fa-file-lines"></i> Ujian</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('hasil')"><i class="fas fa-chart-bar"></i> Hasil Saya</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <span class="user-badge"><i class="fas fa-user-graduate me-1"></i> <span id="siswaName">Siswa</span></span>
+          <button class="btn btn-outline-danger btn-sm" onclick="handleLogout()" style="border-radius:10px"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container main-content">
+    <!-- Ujian List -->
+    <div id="section-ujian" class="section active fade-in">
+      <h2 class="page-title"><i class="fas fa-file-lines me-2" style="color:var(--warning)"></i>Daftar Ujian</h2>
+      <div id="ujianList"><div class="text-center py-5" style="color:var(--text-sec)"><i class="fas fa-spinner fa-spin fa-2x mb-3"></i><p>Memuat ujian...</p></div></div>
+    </div>
+    <!-- Hasil -->
+    <div id="section-hasil" class="section fade-in">
+      <h2 class="page-title"><i class="fas fa-chart-bar me-2" style="color:var(--primary)"></i>Hasil Ujian Saya</h2>
+      <div class="card-custom p-0" style="overflow-x:auto">
+        <table class="table table-custom mb-0"><thead><tr><th>Ujian</th><th>Score</th><th>Persentase</th><th>Status</th><th>Pelanggaran</th><th>Waktu</th></tr></thead>
+        <tbody id="hasilTableBody"><tr><td colspan="6" class="text-center py-4" style="color:var(--text-sec)">Memuat...</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    var sessionId=null;
+
+    google.script.url.getLocation(function(location) {
+      sessionId = location.parameter.sessionId || null;
+      if (sessionId) { loadUjian(); }
+    });
+
+    function showSection(name){
+      document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
+      document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active')});
+      document.getElementById('section-'+name).classList.add('active');
+      if(event&&event.target){var link=event.target.closest('.nav-link');if(link)link.classList.add('active');}
+      if(name==='ujian')loadUjian();if(name==='hasil')loadHasil();
+    }
+
+    function loadUjian(){
+      google.script.run.withSuccessHandler(function(r){
+        var container=document.getElementById('ujianList');
+        if(!r.success||!r.data||r.data.length===0){container.innerHTML='<div class="text-center py-5" style="color:var(--text-sec)"><i class="fas fa-inbox fa-3x mb-3"></i><p>Tidak ada ujian tersedia.</p></div>';return;}
+        var html='';for(var i=0;i<r.data.length;i++){var u=r.data[i];
+          var statusClass='badge-available';var statusText='Tersedia';var btnDisabled='';
+          if(u.status==='completed'){statusClass='badge-completed';statusText='Selesai';btnDisabled='disabled';}
+          else if(u.status==='expired'){statusClass='badge-expired';statusText='Berakhir';btnDisabled='disabled';}
+          else if(u.status==='not_started'){statusClass='badge-expired';statusText='Belum Dibuka';btnDisabled='disabled';}
+          else if(u.status==='in_progress'){statusClass='badge-available';statusText='Lanjutkan';}
+          html+='<div class="ujian-card"><div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><div><div class="ujian-title">'+u.title+'</div><div class="ujian-meta"><span><i class="fas fa-clock"></i> '+u.durationMinutes+' menit</span><span><i class="fas fa-list"></i> '+u.soalCount+' soal</span><span><i class="fas fa-user-tie"></i> '+u.guruName+'</span><span><i class="fas fa-bullseye"></i> KKM: '+u.passingScorePercentage+'%</span></div>';
+          if(u.description)html+='<p style="font-size:0.85rem;color:var(--text-sec);margin:0">'+u.description+'</p>';
+          html+='</div><div class="d-flex align-items-center gap-2"><span class="badge-status '+statusClass+'">'+statusText+'</span><button class="btn-start" onclick="startExam(\''+u.id+'\')" '+btnDisabled+'><i class="fas fa-play me-1"></i> '+(u.status==='in_progress'?'Lanjutkan':'Mulai')+'</button></div></div></div>';
+        }container.innerHTML=html;
+      }).getAvailableUjian(sessionId);
+    }
+
+    function startExam(ujianId){
+      Swal.fire({title:'Mulai Ujian?',text:'Pastikan koneksi internet stabil.',icon:'question',showCancelButton:true,confirmButtonColor:'#FFB347',confirmButtonText:'Ya, Mulai',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
+        if(r.isConfirmed){google.script.run.withSuccessHandler(function(url){window.open(url+'?page=ujian&sessionId='+sessionId+'&ujianId='+ujianId,'_top');}).getWebAppUrl();}
+      });
+    }
+
+    function loadHasil(){
+      google.script.run.withSuccessHandler(function(r){
+        var tbody=document.getElementById('hasilTableBody');
+        if(!r.success||!r.data||r.data.length===0){tbody.innerHTML='<tr><td colspan="6" class="text-center py-4" style="color:var(--text-sec)">Belum ada hasil.</td></tr>';return;}
+        var html='';for(var i=0;i<r.data.length;i++){var h=r.data[i];var sc=h.passFailStatus==='Pass'?'badge-pass':'badge-fail';
+          html+='<tr><td><strong>'+h.ujianTitle+'</strong></td><td>'+h.score+'</td><td>'+h.percentage+'%</td><td><span class="badge-status '+sc+'">'+h.passFailStatus+'</span></td><td>'+(h.violationCount>0?'<span style="color:var(--danger)">'+h.violationCount+'</span>':'0')+'</td><td style="font-size:0.8rem">'+(h.submitTime?new Date(h.submitTime).toLocaleString('id-ID'):'-')+'</td></tr>';
+        }tbody.innerHTML=html;
+      }).getHasilSiswa(sessionId);
+    }
+
+    function handleLogout(){
+      Swal.fire({title:'Logout?',icon:'question',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
+        if(r.isConfirmed)google.script.run.withSuccessHandler(function(){google.script.run.withSuccessHandler(function(url){window.open(url+'?page=login','_top');}).getWebAppUrl();}).logout(sessionId);
+      });
+    }
+
+  </script>
+</body>
+</html>
