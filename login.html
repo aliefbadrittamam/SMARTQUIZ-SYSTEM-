@@ -79,6 +79,12 @@
     var btnLogin = document.getElementById('btnLogin');
     var togglePassword = document.getElementById('togglePassword');
     var passwordInput = document.getElementById('password');
+    var cachedWebAppUrl = null;
+
+    // Pre-fetch URL on page load so redirect is instant after login
+    google.script.run.withSuccessHandler(function(url) {
+      cachedWebAppUrl = url;
+    }).getWebAppUrl();
 
     togglePassword.addEventListener('click', function() {
       var type = passwordInput.type === 'password' ? 'text' : 'password';
@@ -99,19 +105,29 @@
     function onLoginSuccess(result) {
       setLoading(false);
       if (result.success) {
-        Swal.fire({icon:'success',title:'Login Berhasil!',text:'Selamat datang, ' + result.fullName,timer:1500,timerProgressBar:true,showConfirmButton:false,background:'#1a1a2e',color:'#fff'}).then(function() {
-          var map = {Admin:'admin',Guru:'guru',Pengawas:'pengawas',Siswa:'siswa'};
-          var page = map[result.role] || 'login';
-          google.script.run
-            .withSuccessHandler(function(webAppUrl) {
-              var fullUrl = webAppUrl + '?page=' + page + '&sessionId=' + result.sessionId;
-              window.open(fullUrl, '_top');
-            })
-            .withFailureHandler(function(err) {
-              Swal.fire({icon:'error',title:'Redirect Error',text:err.message,background:'#1a1a2e',color:'#fff'});
-            })
-            .getWebAppUrl();
+        var map = {Admin:'admin',Guru:'guru',Pengawas:'pengawas',Siswa:'siswa'};
+        var page = map[result.role] || 'login';
+
+        function doRedirect() {
+          if (cachedWebAppUrl) {
+            window.open(cachedWebAppUrl + '?page=' + page + '&sessionId=' + result.sessionId, '_top');
+          } else {
+            // Fallback: fetch URL now
+            google.script.run.withSuccessHandler(function(url) {
+              window.open(url + '?page=' + page + '&sessionId=' + result.sessionId, '_top');
+            }).getWebAppUrl();
+          }
+        }
+
+        Swal.fire({
+          icon: 'success', title: 'Login Berhasil!',
+          text: 'Selamat datang, ' + result.fullName,
+          timer: 800, timerProgressBar: true,
+          showConfirmButton: false, background: '#1a1a2e', color: '#fff'
         });
+
+        // Redirect after short delay (don't wait for SweetAlert .then)
+        setTimeout(doRedirect, 900);
       } else {
         showError(result.message || 'Login gagal.');
       }

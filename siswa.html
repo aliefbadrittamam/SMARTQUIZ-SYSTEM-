@@ -95,20 +95,26 @@
     }
 
     function loadUjian(){
-      google.script.run.withSuccessHandler(function(r){
-        var container=document.getElementById('ujianList');
-        if(!r.success||!r.data||r.data.length===0){container.innerHTML='<div class="text-center py-5" style="color:var(--text-sec)"><i class="fas fa-inbox fa-3x mb-3"></i><p>Tidak ada ujian tersedia.</p></div>';return;}
-        var html='';for(var i=0;i<r.data.length;i++){var u=r.data[i];
-          var statusClass='badge-available';var statusText='Tersedia';var btnDisabled='';
-          if(u.status==='completed'){statusClass='badge-completed';statusText='Selesai';btnDisabled='disabled';}
-          else if(u.status==='expired'){statusClass='badge-expired';statusText='Berakhir';btnDisabled='disabled';}
-          else if(u.status==='not_started'){statusClass='badge-expired';statusText='Belum Dibuka';btnDisabled='disabled';}
-          else if(u.status==='in_progress'){statusClass='badge-available';statusText='Lanjutkan';}
-          html+='<div class="ujian-card"><div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><div><div class="ujian-title">'+u.title+'</div><div class="ujian-meta"><span><i class="fas fa-clock"></i> '+u.durationMinutes+' menit</span><span><i class="fas fa-list"></i> '+u.soalCount+' soal</span><span><i class="fas fa-user-tie"></i> '+u.guruName+'</span><span><i class="fas fa-bullseye"></i> KKM: '+u.passingScorePercentage+'%</span></div>';
-          if(u.description)html+='<p style="font-size:0.85rem;color:var(--text-sec);margin:0">'+u.description+'</p>';
-          html+='</div><div class="d-flex align-items-center gap-2"><span class="badge-status '+statusClass+'">'+statusText+'</span><button class="btn-start" onclick="startExam(\''+u.id+'\')" '+btnDisabled+'><i class="fas fa-play me-1"></i> '+(u.status==='in_progress'?'Lanjutkan':'Mulai')+'</button></div></div></div>';
-        }container.innerHTML=html;
-      }).getAvailableUjian(sessionId);
+      var container=document.getElementById('ujianList');
+      container.innerHTML='<div class="text-center py-5" style="color:var(--text-sec)"><i class="fas fa-spinner fa-spin fa-2x mb-3"></i><p>Memuat ujian...</p></div>';
+      google.script.run
+        .withSuccessHandler(function(r){
+          if(!r.success||!r.data||r.data.length===0){container.innerHTML='<div class="text-center py-5" style="color:var(--text-sec)"><i class="fas fa-inbox fa-3x mb-3"></i><p>Tidak ada ujian tersedia.</p></div>';return;}
+          var html='';for(var i=0;i<r.data.length;i++){var u=r.data[i];
+            var statusClass='badge-available';var statusText='Tersedia';var btnDisabled='';
+            if(u.status==='completed'){statusClass='badge-completed';statusText='Selesai';btnDisabled='disabled';}
+            else if(u.status==='expired'){statusClass='badge-expired';statusText='Berakhir';btnDisabled='disabled';}
+            else if(u.status==='not_started'){statusClass='badge-expired';statusText='Belum Dibuka';btnDisabled='disabled';}
+            else if(u.status==='in_progress'){statusClass='badge-available';statusText='Lanjutkan';}
+            html+='<div class="ujian-card"><div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><div><div class="ujian-title">'+u.title+'</div><div class="ujian-meta"><span><i class="fas fa-clock"></i> '+u.durationMinutes+' menit</span><span><i class="fas fa-list"></i> '+u.soalCount+' soal</span><span><i class="fas fa-user-tie"></i> '+u.guruName+'</span><span><i class="fas fa-bullseye"></i> KKM: '+u.passingScorePercentage+'%</span></div>';
+            if(u.description)html+='<p style="font-size:0.85rem;color:var(--text-sec);margin:0">'+u.description+'</p>';
+            html+='</div><div class="d-flex align-items-center gap-2"><span class="badge-status '+statusClass+'">'+statusText+'</span><button class="btn-start" onclick="startExam(\''+u.id+'\')" '+btnDisabled+'><i class="fas fa-play me-1"></i> '+(u.status==='in_progress'?'Lanjutkan':'Mulai')+'</button></div></div></div>';
+          }container.innerHTML=html;
+        })
+        .withFailureHandler(function(err){
+          container.innerHTML='<div class="text-center py-5" style="color:var(--danger)"><i class="fas fa-exclamation-triangle fa-3x mb-3"></i><p>Gagal memuat ujian.</p><p style="font-size:0.8rem;color:var(--text-sec)">'+err.message+'</p><button class="btn-start mt-3" onclick="loadUjian()"><i class="fas fa-redo me-1"></i> Coba Lagi</button></div>';
+        })
+        .getAvailableUjian(sessionId);
     }
 
     function startExam(ujianId){
