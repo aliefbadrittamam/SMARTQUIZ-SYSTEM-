@@ -15,26 +15,65 @@ function getActiveExams(sessionId) {
     var usersData = usersSheet.getDataRange().getValues();
     var guruMap = {};
     for (var u = 1; u < usersData.length; u++) { guruMap[usersData[u][0]] = usersData[u][3]; }
-    // Find ujian with active participants
+    // Find ujian with active participants (started but not submitted)
     var activeUjianIds = {};
+    var activeParticipantCount = {};
     for (var h = 1; h < hasilData.length; h++) {
-      if (!hasilData[h][9]) { activeUjianIds[String(hasilData[h][2])] = true; }
+      var ujId = String(hasilData[h][2]);
+      if (!hasilData[h][9]) {
+        activeUjianIds[ujId] = true;
+        activeParticipantCount[ujId] = (activeParticipantCount[ujId] || 0) + 1;
+      }
     }
+    var now = new Date();
     var activeExams = [];
     for (var i = 1; i < ujianData.length; i++) {
       var row = ujianData[i];
       var ujianId = String(row[0]);
+      var soalIds = row[8] ? String(row[8]).split(',') : [];
+      if (soalIds.length === 0) continue; // Skip exams with no soal
+      
+      var isActive = false;
+      var reason = '';
+      
+      // Condition 1: Has active participants
       if (activeUjianIds[ujianId]) {
-        var soalIds = row[8] ? String(row[8]).split(',') : [];
+        isActive = true;
+        reason = (activeParticipantCount[ujianId] || 0) + ' siswa aktif';
+      }
+      
+      // Condition 2: Within schedule window (start <= now <= end)
+      if (!isActive && row[4] && row[5]) {
+        var startDt = new Date(row[4]);
+        var endDt = new Date(row[5]);
+        if (now >= startDt && now <= endDt) {
+          isActive = true;
+          reason = 'Dalam jadwal';
+        }
+      }
+      
+      // Condition 3: Has start datetime set and we're past it, but no end datetime
+      if (!isActive && row[4] && !row[5]) {
+        var startOnly = new Date(row[4]);
+        if (now >= startOnly) {
+          isActive = true;
+          reason = 'Sudah dimulai';
+        }
+      }
+      
+      if (isActive) {
         activeExams.push({
-          id: ujianId, title: row[2], guruName: guruMap[row[1]] || 'Guru',
-          durationMinutes: row[6], soalCount: soalIds.length,
-          antiCheatEnabled: row[10] === 'TRUE' || row[10] === true
+          id: String(ujianId), title: String(row[2] || ''), guruName: String(guruMap[row[1]] || 'Guru'),
+          durationMinutes: Number(row[6]) || 0, soalCount: soalIds.length,
+          antiCheatEnabled: row[10] === 'TRUE' || row[10] === true,
+          activeCount: activeParticipantCount[ujianId] || 0,
+          statusInfo: reason
         });
       }
     }
     return { success: true, data: activeExams };
   } catch (error) {
+    Logger.log('Error in getActiveExams: ' + error.toString());
     return { success: false, data: [] };
   }
 }
@@ -48,18 +87,18 @@ function getMonitoringData(sessionId, ujianId) {
     var usersSheet = getSheetByName(SHEET_NAMES.USERS);
     var usersData = usersSheet.getDataRange().getValues();
     var userMap = {};
-    for (var u = 1; u < usersData.length; u++) { userMap[usersData[u][0]] = { name: usersData[u][3], username: usersData[u][1] }; }
+    for (var u = 1; u < usersData.length; u++) { userMap[String(usersData[u][0])] = { name: usersData[u][3], username: usersData[u][1] }; }
     var participants = [];
     for (var i = 1; i < hasilData.length; i++) {
       var row = hasilData[i];
       if (String(row[2]) !== String(ujianId)) continue;
-      var user = userMap[row[1]] || { name: 'Unknown', username: '-' };
+      var user = userMap[String(row[1])] || { name: 'Unknown', username: '-' };
       var startTime = new Date(row[8]);
       var elapsed = Math.round((new Date() - startTime) / 60000);
       participants.push({
-        hasilId: row[0], siswaId: row[1], ujianId: row[2],
-        siswaName: user.name, siswaUsername: user.username,
-        warningCount: Number(row[7]) || 0, score: row[4],
+        hasilId: String(row[0]), siswaId: String(row[1] || ''), ujianId: String(row[2] || ''),
+        siswaName: String(user.name), siswaUsername: String(user.username),
+        warningCount: Number(row[7]) || 0, score: Number(row[4]) || 0,
         status: row[9] ? 'completed' : 'in_progress',
         elapsedMinutes: elapsed
       });
@@ -76,10 +115,10 @@ function getMonitoringData(sessionId, ujianId) {
       if (logTime < tenMinutesAgo) break;
       var details = {};
       try { details = JSON.parse(logRow[5]); } catch (e) {}
-      var vUser = userMap[logRow[1]] || { name: 'Unknown' };
+      var vUser = userMap[String(logRow[1])] || { name: 'Unknown' };
       recentViolations.push({
-        userName: vUser.name, violationType: details.violationType || 'Unknown',
-        warningCount: details.warningCount || 0, timestamp: logRow[7]
+        userName: String(vUser.name), violationType: String(details.violationType || 'Unknown'),
+        warningCount: Number(details.warningCount) || 0, timestamp: row[7] ? String(logRow[7]) : ''
       });
     }
     return { success: true, data: { participants: participants, recentViolations: recentViolations } };
@@ -137,7 +176,7 @@ function getViolationHistory(sessionId, siswaId, ujianId) {
       if (row[1] !== siswaId || row[2] !== ACTION_TYPES.VIOLATION) continue;
       var details = {};
       try { details = JSON.parse(row[5]); } catch (e) {}
-      violations.push({ violationType: details.violationType || 'Unknown', warningCount: details.warningCount || 0, timestamp: row[7] });
+      violations.push({ violationType: String(details.violationType || 'Unknown'), warningCount: Number(details.warningCount) || 0, timestamp: row[7] ? String(row[7]) : '' });
     }
     return { success: true, data: violations };
   } catch (error) {

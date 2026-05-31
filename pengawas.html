@@ -9,31 +9,50 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
-    :root{--primary:#6C63FF;--bg:#0F0E17;--bg-card:rgba(255,255,255,0.05);--text:#FFFFFE;--text-sec:#A7A9BE;--border:rgba(255,255,255,0.1);--success:#2CB67D;--danger:#FF6B6B;--warning:#FFB347;--info:#4ECDC4}
+    :root{--primary:#6C63FF;--bg:#F0F2F5;--bg-card:#FFFFFF;--text:#1a1a2e;--text-sec:#6B7280;--border:#E5E7EB;--success:#2CB67D;--danger:#FF6B6B;--warning:#F59E0B;--info:#0EA5E9}
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-    .navbar-custom{background:rgba(15,14,23,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+    .navbar-custom{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
     .navbar-brand{font-weight:700;font-size:1.2rem;color:var(--text)!important}.navbar-brand i{color:var(--info);margin-right:8px}
-    .user-badge{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:6px 14px;font-size:0.82rem;color:var(--text-sec)}
+    .user-badge{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:6px 14px;font-size:0.82rem;color:var(--text-sec)}
     .main-content{padding:24px 0}
-    .page-title{font-size:1.5rem;font-weight:700;margin-bottom:24px}
-    .card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px}
+    .page-title{font-size:1.5rem;font-weight:700;margin-bottom:24px;color:var(--text)}
+    .card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
     .table-custom{color:var(--text);font-size:0.88rem}
-    .table-custom th{background:rgba(78,205,196,0.1);border-color:var(--border);font-weight:600;padding:12px 16px;white-space:nowrap}
+    .table-custom th{background:rgba(14,165,233,0.06);border-color:var(--border);font-weight:600;padding:12px 16px;white-space:nowrap;color:var(--text)}
     .table-custom td{border-color:var(--border);padding:10px 16px;vertical-align:middle}
-    .table-custom tbody tr:hover{background:rgba(255,255,255,0.03)}
-    .exam-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;transition:all .3s;cursor:pointer}
-    .exam-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-1px)}
-    .exam-card.active-card{border-color:var(--info);background:rgba(78,205,196,0.05)}
-    .btn-danger-custom{background:rgba(255,107,107,0.15);border:1px solid rgba(255,107,107,0.3);color:var(--danger);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .table-custom tbody tr:hover{background:rgba(14,165,233,0.03)}
+    .table-custom tbody tr.warn-high{background:rgba(255,107,107,0.06)}
+    .table-custom tbody tr.warn-high:hover{background:rgba(255,107,107,0.1)}
+    .table-custom tbody tr.warn-medium{background:rgba(245,158,11,0.05)}
+    .exam-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;transition:all .3s;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+    .exam-card:hover{background:var(--bg-card);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+    .exam-card.active-card{border-color:var(--info);background:rgba(14,165,233,0.03)}
+    .btn-danger-custom{background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.2);color:var(--danger);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
     .btn-danger-custom:hover{background:var(--danger);color:#fff}
-    .btn-primary-custom{background:linear-gradient(135deg,var(--info),#3BA8A0);border:none;color:#fff;padding:8px 20px;border-radius:10px;font-size:0.88rem;font-weight:500;transition:all .3s;cursor:pointer}
-    .btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(78,205,196,0.3);color:#fff}
+    .btn-primary-custom{background:linear-gradient(135deg,var(--info),#0284C7);border:none;color:#fff;padding:8px 20px;border-radius:10px;font-size:0.88rem;font-weight:500;transition:all .3s;cursor:pointer}
+    .btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(14,165,233,0.25);color:#fff}
+    .btn-view{background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);color:var(--primary);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-view:hover{background:var(--primary);color:#fff}
     .status-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
     .status-active{background:var(--success);box-shadow:0 0 8px var(--success);animation:blink 2s infinite}
     .status-done{background:var(--text-sec)}
     @keyframes blink{0%,100%{opacity:1}50%{opacity:0.5}}
-    .violation-alert{background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-size:0.85rem;display:flex;align-items:center;gap:8px}
+    .violation-alert{background:rgba(255,107,107,0.06);border:1px solid rgba(255,107,107,0.15);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-size:0.85rem;display:flex;align-items:center;gap:8px;color:var(--danger)}
+    .refresh-indicator{display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--success);background:rgba(44,182,125,0.08);padding:4px 12px;border-radius:8px}
+    .refresh-indicator i{animation:spin 2s linear infinite}
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    .modal-content{background:#fff;border:1px solid var(--border);border-radius:16px;color:var(--text)}
+    .modal-header,.modal-footer{border-color:var(--border)}
+    .violation-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:0.88rem}
+    .violation-item:last-child{border-bottom:none}
+    .violation-item .v-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(255,107,107,0.1);color:var(--danger);font-size:0.85rem;flex-shrink:0}
+    .violation-item .v-info{flex:1}.violation-item .v-time{font-size:0.78rem;color:var(--text-sec);white-space:nowrap}
+    .warning-badge{display:inline-flex;align-items:center;gap:4px;font-weight:600;padding:4px 10px;border-radius:8px;font-size:0.82rem}
+    .warning-0{background:rgba(44,182,125,0.1);color:var(--success)}
+    .warning-1{background:rgba(245,158,11,0.1);color:var(--warning)}
+    .warning-2{background:rgba(255,107,107,0.15);color:#D94766}
+    .warning-3{background:rgba(255,107,107,0.2);color:var(--danger);font-weight:700}
     .fade-in{animation:fadeIn .3s ease}
     @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
   </style>
@@ -43,6 +62,7 @@
     <div class="container">
       <a class="navbar-brand" href="#"><i class="fas fa-eye"></i> Smart Quiz System - Pengawas</a>
       <div class="d-flex align-items-center gap-3">
+        <span class="refresh-indicator" id="refreshIndicator" style="display:none"><i class="fas fa-sync-alt"></i> Auto-refresh 10s</span>
         <span class="user-badge"><i class="fas fa-eye me-1"></i> Pengawas</span>
         <button class="btn btn-outline-danger btn-sm" onclick="handleLogout()" style="border-radius:10px"><i class="fas fa-sign-out-alt"></i></button>
       </div>
@@ -55,7 +75,10 @@
     <!-- Monitoring Detail -->
     <div id="monitoringSection" style="display:none">
       <h4 class="mb-3"><i class="fas fa-users me-2" style="color:var(--info)"></i>Peserta: <span id="monitorTitle">-</span></h4>
-      <div class="d-flex justify-content-end mb-3"><button class="btn-primary-custom" onclick="refreshMonitoring()"><i class="fas fa-sync-alt me-1"></i> Refresh</button></div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div style="font-size:0.82rem;color:var(--text-sec)">Terakhir diperbarui: <span id="lastRefreshTime">-</span></div>
+        <button class="btn-primary-custom" onclick="refreshMonitoring()"><i class="fas fa-sync-alt me-1"></i> Refresh</button>
+      </div>
       <!-- Recent Violations -->
       <div id="violationAlerts" class="mb-3"></div>
       <!-- Participants -->
@@ -65,6 +88,12 @@
       </div>
     </div>
   </div>
+  <!-- Violation History Modal -->
+  <div class="modal fade" id="violationModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title"><i class="fas fa-exclamation-triangle me-2" style="color:var(--danger)"></i><span id="violationModalTitle">Riwayat Pelanggaran</span></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body" id="violationModalBody" style="max-height:400px;overflow-y:auto"><div class="text-center py-4" style="color:var(--text-sec)">Memuat...</div></div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius:10px">Tutup</button></div>
+  </div></div></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     var sessionId=null;
@@ -78,9 +107,9 @@
     function loadActiveExams(){
       google.script.run.withSuccessHandler(function(r){
         var container=document.getElementById('activeExamsList');
-        if(!r.success||!r.data||r.data.length===0){container.innerHTML='<div class="col-12 text-center py-5" style="color:var(--text-sec)"><i class="fas fa-inbox fa-3x mb-3"></i><p>Tidak ada ujian aktif saat ini.</p></div>';return;}
+        if(!r.success||!r.data||r.data.length===0){container.innerHTML='<div class="col-12 text-center py-5" style="color:var(--text-sec)"><i class="fas fa-inbox fa-3x mb-3"></i><p>Tidak ada ujian aktif saat ini.</p><button class="btn-primary-custom mt-2" onclick="loadActiveExams()"><i class="fas fa-sync-alt me-1"></i>Refresh</button></div>';return;}
         var html='';for(var i=0;i<r.data.length;i++){var e=r.data[i];
-          html+='<div class="col-md-4"><div class="exam-card" onclick="selectExam(\''+e.id+'\',\''+e.title+'\')"><div class="d-flex align-items-center gap-2 mb-2"><span class="status-dot status-active"></span><strong>'+e.title+'</strong></div><div style="font-size:0.82rem;color:var(--text-sec)"><i class="fas fa-user-tie me-1"></i>'+e.guruName+' &bull; <i class="fas fa-clock me-1"></i>'+e.durationMinutes+'m &bull; <i class="fas fa-list me-1"></i>'+e.soalCount+' soal</div></div></div>';
+          html+='<div class="col-md-4"><div class="exam-card" onclick="selectExam(\''+e.id+'\',\''+e.title+'\')"><div class="d-flex align-items-center gap-2 mb-2"><span class="status-dot status-active"></span><strong>'+e.title+'</strong></div><div style="font-size:0.82rem;color:var(--text-sec)"><i class="fas fa-user-tie me-1"></i>'+e.guruName+' &bull; <i class="fas fa-clock me-1"></i>'+e.durationMinutes+'m &bull; <i class="fas fa-list me-1"></i>'+e.soalCount+' soal'+(e.antiCheatEnabled?' &bull; <i class="fas fa-shield-halved me-1" style="color:var(--success)"></i>Anti-Cheat':'')+'</div>'+(e.statusInfo?'<div style="font-size:0.78rem;margin-top:6px;color:var(--info)"><i class="fas fa-info-circle me-1"></i>'+e.statusInfo+(e.activeCount>0?' &bull; <strong>'+e.activeCount+'</strong> peserta aktif':'')+'</div>':'')+'</div></div>';
         }container.innerHTML=html;
       }).getActiveExams(sessionId);
     }
@@ -89,15 +118,17 @@
       currentUjianId=ujianId;
       document.getElementById('monitorTitle').textContent=title;
       document.getElementById('monitoringSection').style.display='block';
+      document.getElementById('refreshIndicator').style.display='inline-flex';
       loadMonitoringData();
       if(refreshInterval)clearInterval(refreshInterval);
-      refreshInterval=setInterval(loadMonitoringData,15000);
+      refreshInterval=setInterval(loadMonitoringData,10000);
     }
 
     function refreshMonitoring(){loadMonitoringData();}
 
     function loadMonitoringData(){
       if(!currentUjianId)return;
+      document.getElementById('lastRefreshTime').textContent=new Date().toLocaleTimeString('id-ID');
       google.script.run.withSuccessHandler(function(r){
         if(!r.success)return;var d=r.data;
         // Violations
@@ -110,25 +141,46 @@
         if(participants.length===0){tbody.innerHTML='<tr><td colspan="5" class="text-center py-4" style="color:var(--text-sec)">Belum ada peserta.</td></tr>';return;}
         var html='';for(var i=0;i<participants.length;i++){var p=participants[i];
           var statusHtml=p.status==='in_progress'?'<span class="status-dot status-active"></span>Mengerjakan':'<span class="status-dot status-done"></span>Selesai';
-          var warnColor=p.warningCount>0?'var(--danger)':'var(--text-sec)';
-          html+='<tr><td><strong>'+p.siswaName+'</strong><br><small style="color:var(--text-sec)">'+p.siswaUsername+'</small></td><td>'+statusHtml+'</td><td>'+p.elapsedMinutes+' menit</td><td><span style="color:'+warnColor+';font-weight:600">'+p.warningCount+'/3</span></td><td>'+(p.status==='in_progress'?'<button class="btn-danger-custom" onclick="terminateExam(\''+p.hasilId+'\')"><i class="fas fa-ban me-1"></i>Terminasi</button>':'-')+'</td></tr>';
+          // Enhanced warning highlighting
+          var rowClass='';
+          if(p.warningCount>=3)rowClass='warn-high';
+          else if(p.warningCount>=2)rowClass='warn-medium';
+          var warnBadgeClass='warning-'+Math.min(p.warningCount,3);
+          html+='<tr class="'+rowClass+'"><td><strong>'+p.siswaName+'</strong><br><small style="color:var(--text-sec)">'+p.siswaUsername+'</small></td><td>'+statusHtml+'</td><td>'+p.elapsedMinutes+' menit</td><td><span class="warning-badge '+warnBadgeClass+'"><i class="fas fa-exclamation-triangle"></i> '+p.warningCount+'/3</span></td><td class="d-flex gap-1 flex-wrap">'+(p.warningCount>0?'<button class="btn-view" onclick="showViolationHistory(\''+p.siswaId+'\',\''+p.siswaName+'\')"><i class="fas fa-history me-1"></i>Riwayat</button>':'')+(p.status==='in_progress'?'<button class="btn-danger-custom" onclick="terminateExam(\''+p.hasilId+'\')"><i class="fas fa-ban me-1"></i>Terminasi</button>':'-')+'</td></tr>';
         }tbody.innerHTML=html;
       }).getMonitoringData(sessionId,currentUjianId);
     }
 
+    function showViolationHistory(siswaId,siswaName){
+      document.getElementById('violationModalTitle').textContent='Riwayat Pelanggaran - '+siswaName;
+      document.getElementById('violationModalBody').innerHTML='<div class="text-center py-4" style="color:var(--text-sec)"><i class="fas fa-spinner fa-spin fa-2x mb-3"></i><p>Memuat riwayat...</p></div>';
+      new bootstrap.Modal(document.getElementById('violationModal')).show();
+      google.script.run.withSuccessHandler(function(r){
+        var body=document.getElementById('violationModalBody');
+        if(!r.success||!r.data||r.data.length===0){body.innerHTML='<div class="text-center py-4" style="color:var(--text-sec)">Tidak ada riwayat pelanggaran.</div>';return;}
+        var html='';
+        for(var i=0;i<r.data.length;i++){var v=r.data[i];
+          var iconMap={'TAB_SWITCH':'fa-window-restore','FULLSCREEN_EXIT':'fa-expand','MANUAL_TERMINATION':'fa-ban'};
+          var iconClass=iconMap[v.violationType]||'fa-exclamation';
+          html+='<div class="violation-item"><div class="v-icon"><i class="fas '+iconClass+'"></i></div><div class="v-info"><strong>'+v.violationType.replace(/_/g,' ')+'</strong><br><small style="color:var(--text-sec)">Peringatan ke-'+v.warningCount+'</small></div><div class="v-time">'+(v.timestamp?new Date(v.timestamp).toLocaleString('id-ID'):'-')+'</div></div>';
+        }
+        body.innerHTML=html;
+      }).getViolationHistory(sessionId,siswaId,currentUjianId);
+    }
+
     function terminateExam(hasilId){
-      Swal.fire({title:'Terminasi Ujian?',text:'Ujian siswa akan dihentikan paksa.',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',confirmButtonText:'Ya, Terminasi',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff',input:'text',inputPlaceholder:'Alasan terminasi...'}).then(function(r){
+      Swal.fire({title:'Terminasi Ujian?',text:'Ujian siswa akan dihentikan paksa.',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',confirmButtonText:'Ya, Terminasi',cancelButtonText:'Batal',input:'text',inputPlaceholder:'Alasan terminasi...'}).then(function(r){
         if(r.isConfirmed){
           google.script.run.withSuccessHandler(function(res){
-            if(res.success){Swal.fire({icon:'success',title:'Berhasil',text:res.message,background:'#1a1a2e',color:'#fff'});loadMonitoringData();}
-            else Swal.fire({icon:'error',title:'Gagal',text:res.message,background:'#1a1a2e',color:'#fff'});
+            if(res.success){Swal.fire({icon:'success',title:'Berhasil',text:res.message});loadMonitoringData();}
+            else Swal.fire({icon:'error',title:'Gagal',text:res.message});
           }).manuallyTerminateExam(sessionId,hasilId,r.value||'Terminasi oleh pengawas');
         }
       });
     }
 
     function handleLogout(){
-      Swal.fire({title:'Logout?',icon:'question',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
+      Swal.fire({title:'Logout?',icon:'question',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal'}).then(function(r){
         if(r.isConfirmed){if(refreshInterval)clearInterval(refreshInterval);google.script.run.withSuccessHandler(function(){google.script.run.withSuccessHandler(function(url){window.open(url+'?page=login','_top');}).getWebAppUrl();}).logout(sessionId);}
       });
     }

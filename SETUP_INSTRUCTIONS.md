@@ -2,7 +2,7 @@
 
 ## Overview
 
-Smart Quiz System is a Computer-Based Testing (CBT) web application built with Google Apps Script and Google Spreadsheet as the database.
+Smart Quiz System is a Computer-Based Testing (CBT) web application built with Google Apps Script and Google Spreadsheet as the database. Features light theme UI, 4 user roles (Admin, Guru, Pengawas, Siswa), anti-cheat system, real-time monitoring, and comprehensive reporting.
 
 ## Prerequisites
 
@@ -30,22 +30,38 @@ Smart Quiz System is a Computer-Based Testing (CBT) web application built with G
 
 ### Step 3: Upload Project Files
 
-1. In the Apps Script editor, create the following files:
-   - `Code.gs` (main entry point)
-   - `Auth.gs` (authentication module - to be created in next tasks)
-   - `Utils.gs` (utility functions - to be created in next tasks)
-   - `Admin.gs` (admin module - to be created in next tasks)
-   - `Guru.gs` (guru module - to be created in next tasks)
-   - `Pengawas.gs` (pengawas module - to be created in next tasks)
-   - `Siswa.gs` (siswa module - to be created in next tasks)
+1. In the Apps Script editor, create the following `.gs` files:
 
-2. Copy the content from `Code.gs` in this project to the Apps Script editor
+| File | Description |
+|------|-------------|
+| `Code.gs` | Main entry point, constants, routing, database initialization |
+| `Auth.gs` | Authentication, sessions, login/logout |
+| `Utils.gs` | Helper functions (ID generation, hashing, sheet operations) |
+| `Admin.gs` | Admin dashboard, user management, charts, export/backup |
+| `Guru.gs` | Soal CRUD, ujian management, hasil review, CSV import |
+| `Pengawas.gs` | Real-time monitoring, exam termination, violation history |
+| `Siswa.gs` | Exam engine, answers, results, exam card generation |
+
+2. Create the following HTML files (use + > HTML to add):
+
+| File | Apps Script Name | Description |
+|------|-----------------|-------------|
+| `login.html` | `login` | Login page |
+| `admin.html` | `admin-html` | Admin dashboard |
+| `guru.html` | `guruhtml` | Guru dashboard |
+| `siswa.html` | `siswahtml` | Siswa dashboard |
+| `ujian.html` | `ujianhtml` | Exam interface |
+| `pengawas.html` | `pengawashtml` | Pengawas monitoring |
+
+> **Important**: The HTML file names in Apps Script editor MUST match the `PAGE_FILE_MAP` in `Code.gs`. Pay attention to the exact names (e.g., `admin-html` NOT `admin`, `guruhtml` NOT `guru`).
+
+3. Copy the content from each file in this project to the corresponding file in the Apps Script editor.
 
 ### Step 4: Configure Spreadsheet ID
 
 1. Open `Code.gs` in the Apps Script editor
-2. Find the line: `const SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID_HERE';`
-3. Replace `YOUR_SPREADSHEET_ID_HERE` with your actual Spreadsheet ID from Step 1
+2. Find the line: `var SPREADSHEET_ID = '1_sIWO-...';`
+3. Replace the ID with your actual Spreadsheet ID from Step 1
 4. Save the file (Ctrl+S or Cmd+S)
 
 ### Step 5: Initialize Database Schema
@@ -61,93 +77,169 @@ Smart Quiz System is a Computer-Based Testing (CBT) web application built with G
    - `hasil` - Exam results and answers
    - `log_aktivitas` - Audit trail
 
-### Step 6: Verify Database Structure
+### Step 6: Create Admin Account
 
-Open your Google Spreadsheet and verify each sheet has the correct column headers:
+1. In the Apps Script editor, select the function `seedAdminUser` from the dropdown
+2. Click "Run"
+3. Default admin credentials:
+   - **Username**: `admin`
+   - **Password**: `admin123`
+   - ⚠️ Change this immediately after first login!
 
-#### users sheet
-- id, username, password_hash, full_name, email, role, created_at, updated_at
+### Step 7 (Optional): Seed Sample Data
 
-#### soal sheet
-- id, guru_id, question_text, option_a, option_b, option_c, option_d, option_e, correct_answer, subject, difficulty_level, points, created_at, updated_at
+1. Run `seedSampleData()` to create demo accounts:
+   - 2 Guru (guru1/guru1234, guru2/guru1234)
+   - 1 Pengawas (pengawas1/pengawas1234)
+   - 3 Siswa (siswa1/siswa1234, siswa2/siswa1234, siswa3/siswa1234)
 
-#### ujian sheet
-- id, guru_id, title, description, start_datetime, end_datetime, duration_minutes, passing_score_percentage, soal_ids, random_order, anti_cheat_enabled, created_at, updated_at
+### Step 8: Deploy as Web App
 
-#### hasil sheet
-- id, siswa_id, ujian_id, answers, score, percentage, pass_fail_status, violation_count, start_time, submit_time, created_at
-
-#### log_aktivitas sheet
-- id, user_id, action_type, entity_type, entity_id, details, ip_address, timestamp
-
-## Next Steps
-
-After completing the setup:
-
-1. Implement remaining backend modules (Auth.gs, Utils.gs, etc.)
-2. Create HTML frontend pages (login.html, admin.html, etc.)
-3. Deploy as Web App
-4. Create initial admin user
-5. Test the system
+1. Click "Deploy" > "New deployment"
+2. Configuration:
+   - Type: **Web app**
+   - Description: "Smart Quiz System v1.0"
+   - Execute as: **Me (your email)**
+   - Who has access: **Anyone**
+3. Click "Deploy"
+4. Copy the Web App URL
+5. Open the URL in your browser to test
 
 ## Database Schema
 
 ### Sheet: users
-Stores user accounts for Admin, Guru, Pengawas, and Siswa roles.
+| Column | Description |
+|--------|-------------|
+| id | Auto-generated unique ID |
+| username | Unique username (3-50 chars) |
+| password_hash | SHA-256 hashed password |
+| full_name | Display name (3-100 chars) |
+| email | Valid email address |
+| role | Admin / Guru / Pengawas / Siswa |
+| created_at | ISO timestamp |
+| updated_at | ISO timestamp |
 
 ### Sheet: soal
-Stores question bank with multiple choice questions (A-E options).
+| Column | Description |
+|--------|-------------|
+| id | Auto-generated unique ID |
+| guru_id | ID of creating guru |
+| question_text | Question text (max 1000 chars) |
+| option_a - option_e | Answer options (max 500 chars each) |
+| correct_answer | A / B / C / D / E |
+| subject | Subject/mata pelajaran |
+| difficulty_level | Easy / Medium / Hard |
+| points | Score points (1-100) |
 
 ### Sheet: ujian
-Stores exam configurations including schedule, duration, and anti-cheat settings.
+| Column | Description |
+|--------|-------------|
+| id | Auto-generated unique ID |
+| guru_id | ID of creating guru |
+| title | Exam title |
+| description | Optional description |
+| start_datetime / end_datetime | Exam window |
+| duration_minutes | Time limit (1-480 min) |
+| passing_score_percentage | KKM (0-100%) |
+| soal_ids | Comma-separated soal IDs |
+| random_order | TRUE/FALSE |
+| anti_cheat_enabled | TRUE/FALSE |
 
 ### Sheet: hasil
-Stores exam results including answers, scores, and violation counts.
+| Column | Description |
+|--------|-------------|
+| id | Auto-generated unique ID |
+| siswa_id | Student's user ID |
+| ujian_id | Exam ID |
+| answers_json | JSON of student answers |
+| score / percentage | Numeric score and percentage |
+| pass_fail_status | Pass / Fail |
+| violation_count | Number of anti-cheat warnings |
+| start_time / submit_time | ISO timestamps |
 
 ### Sheet: log_aktivitas
-Stores audit trail of all user activities and violations.
+| Column | Description |
+|--------|-------------|
+| id | Auto-generated unique ID |
+| user_id | Acting user's ID |
+| action_type | LOGIN/LOGOUT/CREATE/UPDATE/DELETE/VIOLATION |
+| entity_type | USER/SOAL/UJIAN/HASIL |
+| entity_id | Target entity ID |
+| details | JSON details |
+| timestamp | ISO timestamp |
 
-## Global Constants
+## Feature Summary
 
-The `Code.gs` file defines several global constants:
+### Admin Dashboard
+- 📊 Dashboard with Chart.js charts (participation, pass/fail ratio, subject scores)
+- 👥 Full user CRUD management with role filter
+- 📋 Bank Soal overview (all guru)
+- 📜 Audit trail with action filter
+- 📥 Export Users & Results to Google Spreadsheet
+- 📄 Export Statistics to printable PDF/HTML report
+- 💾 Database backup with restore instructions
 
-- **SPREADSHEET_ID**: Your Google Spreadsheet ID (must be configured)
-- **SHEET_NAMES**: Names of the 5 database sheets
-- **ROLES**: User roles (Admin, Guru, Pengawas, Siswa)
-- **SESSION_CONFIG**: Session expiration (8 hours)
-- **VALIDATION**: Input validation rules
-- **DIFFICULTY_LEVELS**: Question difficulty (Easy, Medium, Hard)
-- **ACTION_TYPES**: Audit log action types
-- **ENTITY_TYPES**: Audit log entity types
-- **VIOLATION_TYPES**: Anti-cheat violation types
-- **PASS_FAIL_STATUS**: Pass/Fail status values
+### Guru Dashboard
+- ✏️ Bank Soal CRUD with difficulty levels
+- 📝 Ujian configuration (schedule, KKM, anti-cheat, random order)
+- ⏰ Date validation (start < end) and duration limits (1-480 min)
+- 🔒 Prevent modification after exam start time
+- 📂 CSV import with duplicate detection
+- 📊 Hasil per ujian with statistics (avg, high, low, pass count)
+- 👁️ Detailed answer review per student
+- 📄 Print/PDF export of student answer details
+- 📥 Export hasil to Excel
+
+### Siswa Dashboard
+- 📋 Available exam list with status (available/in_progress/completed/expired)
+- 🪪 Printable exam card (Kartu Ujian)
+- ✍️ Exam interface with auto-save, timer, fullscreen
+- 📊 Results history with detailed answer review
+- 🔍 Per-question feedback (correct/incorrect highlighting)
+
+### Pengawas Dashboard
+- 🖥️ Real-time monitoring with 10-second auto-refresh
+- 🔴 Active exam cards with anti-cheat indicator
+- ⚠️ Color-coded warning badges (green/yellow/red)
+- 🔴 Row highlighting for high-warning students
+- 📋 Violation history modal per student
+- 🚫 Manual exam termination with reason
+- 🔔 Real-time violation alerts
+
+### Anti-Cheat System
+- Fullscreen enforcement
+- Tab switch detection
+- 3-warning limit before auto-termination
+- All violations logged to audit trail
 
 ## Troubleshooting
 
 ### Error: "Cannot find spreadsheet"
-- Verify the SPREADSHEET_ID is correct
+- Verify the SPREADSHEET_ID is correct in `Code.gs`
 - Ensure the spreadsheet is accessible by your Google account
 - Check that you've authorized the script to access Google Sheets
 
 ### Error: "Sheet already exists"
 - This is normal if you run `initializeDatabase()` multiple times
 - The function will skip creating existing sheets
-- Headers will only be set if the sheet is empty
 
-### Headers not appearing
-- Manually delete the sheet and run `initializeDatabase()` again
-- Check the execution log for errors
+### Login not working
+- Make sure `seedAdminUser()` has been run
+- Check the `users` sheet has data
+- Verify password is at least 8 characters
+
+### Pages show "Unauthorized"
+- Verify the user role matches the page they're trying to access
+- Admin can only access admin page, Guru can only access guru page, etc.
+
+### Charts not loading
+- Ensure Chart.js CDN is accessible (requires internet)
+- Check browser console for errors
 
 ## Security Notes
 
 - Never share your SPREADSHEET_ID publicly
 - The spreadsheet contains sensitive data (password hashes, user information)
 - Set appropriate sharing permissions on the spreadsheet (private or specific users only)
+- Change the default admin password immediately after setup
 - The Web App will be deployed with "Execute as: Owner" and "Access: Anyone" for public access
-
-## Support
-
-For issues or questions, refer to:
-- Requirements Document: `requirements.md`
-- Design Document: `design.md`
-- Implementation Tasks: `tasks.md`

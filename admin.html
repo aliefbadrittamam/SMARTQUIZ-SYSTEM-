@@ -10,53 +10,53 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
-    :root{--primary:#6C63FF;--primary-dark:#5A52D5;--accent:#FF6584;--bg:#0F0E17;--bg-card:rgba(255,255,255,0.05);--bg-card-hover:rgba(255,255,255,0.08);--text:#FFFFFE;--text-sec:#A7A9BE;--border:rgba(255,255,255,0.1);--success:#2CB67D;--danger:#FF6B6B;--warning:#FFB347;--info:#4ECDC4}
+    :root{--primary:#6C63FF;--primary-dark:#5A52D5;--accent:#FF6584;--bg:#F0F2F5;--bg-card:#FFFFFF;--bg-card-hover:#FAFBFC;--text:#1a1a2e;--text-sec:#6B7280;--border:#E5E7EB;--success:#2CB67D;--danger:#FF6B6B;--warning:#F59E0B;--info:#0EA5E9}
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-    .navbar-custom{background:rgba(15,14,23,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+    .navbar-custom{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
     .navbar-brand{font-weight:700;font-size:1.2rem;color:var(--text)!important}.navbar-brand i{color:var(--primary);margin-right:8px}
     .nav-link{color:var(--text-sec)!important;font-size:0.9rem;padding:8px 16px!important;border-radius:10px;transition:all .3s}
-    .nav-link:hover,.nav-link.active{color:var(--text)!important;background:rgba(108,99,255,0.15)}
-    .user-badge{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:6px 14px;font-size:0.82rem;color:var(--text-sec)}
+    .nav-link:hover,.nav-link.active{color:var(--primary)!important;background:rgba(108,99,255,0.08)}
+    .user-badge{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:6px 14px;font-size:0.82rem;color:var(--text-sec)}
     .main-content{padding:24px 0}
-    .page-title{font-size:1.5rem;font-weight:700;margin-bottom:24px}
-    .stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .3s;overflow:hidden}
-    .stat-card:hover{background:var(--bg-card-hover);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.3)}
+    .page-title{font-size:1.5rem;font-weight:700;margin-bottom:24px;color:var(--text)}
+    .stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .3s;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+    .stat-card:hover{background:var(--bg-card-hover);transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,0.08)}
     .stat-card .stat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:12px}
-    .stat-card .stat-value{font-size:2rem;font-weight:700;line-height:1.2}
+    .stat-card .stat-value{font-size:2rem;font-weight:700;line-height:1.2;color:var(--text)}
     .stat-card .stat-label{font-size:0.82rem;color:var(--text-sec);margin-top:4px}
-    .icon-users{background:rgba(108,99,255,0.15);color:var(--primary)}
-    .icon-soal{background:rgba(44,182,125,0.15);color:var(--success)}
-    .icon-ujian{background:rgba(78,205,196,0.15);color:var(--info)}
-    .icon-hasil{background:rgba(255,101,132,0.15);color:var(--accent)}
-    .card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px}
-    .card-custom .card-title{font-size:1.1rem;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    .icon-users{background:rgba(108,99,255,0.1);color:var(--primary)}
+    .icon-soal{background:rgba(44,182,125,0.1);color:var(--success)}
+    .icon-ujian{background:rgba(14,165,233,0.1);color:var(--info)}
+    .icon-hasil{background:rgba(255,101,132,0.1);color:var(--accent)}
+    .card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+    .card-custom .card-title{font-size:1.1rem;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--text)}
     .table-custom{color:var(--text);font-size:0.88rem}
-    .table-custom th{background:rgba(108,99,255,0.1);border-color:var(--border);font-weight:600;padding:12px 16px;white-space:nowrap}
+    .table-custom th{background:rgba(108,99,255,0.06);border-color:var(--border);font-weight:600;padding:12px 16px;white-space:nowrap;color:var(--text)}
     .table-custom td{border-color:var(--border);padding:10px 16px;vertical-align:middle}
-    .table-custom tbody tr:hover{background:rgba(255,255,255,0.03)}
+    .table-custom tbody tr:hover{background:rgba(108,99,255,0.03)}
     .badge-role{font-size:0.75rem;padding:4px 10px;border-radius:8px;font-weight:500}
-    .badge-admin{background:rgba(108,99,255,0.2);color:var(--primary)}
-    .badge-guru{background:rgba(44,182,125,0.2);color:var(--success)}
-    .badge-pengawas{background:rgba(78,205,196,0.2);color:var(--info)}
-    .badge-siswa{background:rgba(255,179,71,0.2);color:var(--warning)}
+    .badge-admin{background:rgba(108,99,255,0.1);color:var(--primary)}
+    .badge-guru{background:rgba(44,182,125,0.1);color:var(--success)}
+    .badge-pengawas{background:rgba(14,165,233,0.1);color:var(--info)}
+    .badge-siswa{background:rgba(245,158,11,0.1);color:var(--warning)}
     .btn-primary-custom{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;color:#fff;padding:8px 20px;border-radius:10px;font-size:0.88rem;font-weight:500;transition:all .3s;cursor:pointer}
-    .btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(108,99,255,0.3);color:#fff}
-    .btn-danger-custom{background:rgba(255,107,107,0.15);border:1px solid rgba(255,107,107,0.3);color:var(--danger);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(108,99,255,0.25);color:#fff}
+    .btn-danger-custom{background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.2);color:var(--danger);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
     .btn-danger-custom:hover{background:var(--danger);color:#fff}
-    .btn-edit{background:rgba(78,205,196,0.15);border:1px solid rgba(78,205,196,0.3);color:var(--info);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-edit{background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.2);color:var(--info);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
     .btn-edit:hover{background:var(--info);color:#fff}
-    .modal-content{background:var(--bg);border:1px solid var(--border);border-radius:16px;color:var(--text)}
+    .modal-content{background:#fff;border:1px solid var(--border);border-radius:16px;color:var(--text)}
     .modal-header,.modal-footer{border-color:var(--border)}
-    .form-control,.form-select{background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;font-size:0.9rem}
-    .form-control:focus,.form-select:focus{background:rgba(108,99,255,0.08);border-color:var(--primary);color:var(--text);box-shadow:0 0 0 3px rgba(108,99,255,0.15)}
-    .form-select option{background:#1a1a2e;color:#fff}
-    .form-control::placeholder{color:var(--text-sec)}
+    .form-control,.form-select{background:#fff;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;font-size:0.9rem}
+    .form-control:focus,.form-select:focus{background:#fff;border-color:var(--primary);color:var(--text);box-shadow:0 0 0 3px rgba(108,99,255,0.1)}
+    .form-select option{background:#fff;color:var(--text)}
+    .form-control::placeholder{color:#9CA3AF}
     .form-label{font-size:0.85rem;font-weight:500;color:var(--text-sec);margin-bottom:6px}
     .section{display:none}.section.active{display:block}
     .filter-bar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
     .chart-container{position:relative;height:280px}
-    .btn-close{filter:invert(1) grayscale(100%) brightness(200%)}
+    .btn-close{filter:none}
     .fade-in{animation:fadeIn .3s ease}
     @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
   </style>
@@ -90,16 +90,33 @@
         <div class="col-md-3 col-6"><div class="stat-card"><div class="stat-icon icon-ujian"><i class="fas fa-file-lines"></i></div><div class="stat-value" id="totalUjian">0</div><div class="stat-label">Total Ujian</div></div></div>
         <div class="col-md-3 col-6"><div class="stat-card"><div class="stat-icon icon-hasil"><i class="fas fa-check-circle"></i></div><div class="stat-value" id="totalHasil">0</div><div class="stat-label">Total Hasil</div></div></div>
       </div>
-      <div class="row g-3">
-        <div class="col-md-6"><div class="card-custom"><div class="card-title"><i class="fas fa-chart-bar" style="color:var(--primary)"></i> Pass/Fail</div><div class="chart-container"><canvas id="passFailChart"></canvas></div></div></div>
-        <div class="col-md-6"><div class="card-custom"><div class="card-title"><i class="fas fa-users" style="color:var(--info)"></i> Users by Role</div><div class="chart-container"><canvas id="roleChart"></canvas></div></div></div>
+      <!-- Charts Row 1 -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-8"><div class="card-custom"><div class="card-title"><i class="fas fa-chart-line" style="color:var(--primary)"></i> Partisipasi Ujian (14 Hari Terakhir)</div><div class="chart-container"><canvas id="participationChart"></canvas></div></div></div>
+        <div class="col-md-4"><div class="card-custom"><div class="card-title"><i class="fas fa-chart-pie" style="color:var(--success)"></i> Rasio Lulus/Gagal</div><div class="chart-container"><canvas id="passFailChart"></canvas></div></div></div>
       </div>
-      <div class="card-custom mt-3">
+      <!-- Charts Row 2 -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6"><div class="card-custom"><div class="card-title"><i class="fas fa-chart-bar" style="color:var(--info)"></i> Rata-rata Score per Mata Pelajaran</div><div class="chart-container"><canvas id="subjectChart"></canvas></div></div></div>
+        <div class="col-md-3"><div class="card-custom"><div class="card-title"><i class="fas fa-chalkboard-teacher" style="color:var(--success)"></i> Guru Teraktif</div><div style="text-align:center;padding:24px 0"><div style="font-size:2.5rem;margin-bottom:8px">🏆</div><div style="font-size:1.1rem;font-weight:600" id="topGuruName">-</div><div style="font-size:0.82rem;color:var(--text-sec);margin-top:4px"><span id="topGuruCount">0</span> ujian dibuat</div></div></div></div>
+        <div class="col-md-3"><div class="card-custom"><div class="card-title"><i class="fas fa-user-graduate" style="color:var(--warning)"></i> Siswa Teraktif</div><div style="text-align:center;padding:24px 0"><div style="font-size:2.5rem;margin-bottom:8px">⭐</div><div style="font-size:1.1rem;font-weight:600" id="topSiswaName">-</div><div style="font-size:0.82rem;color:var(--text-sec);margin-top:4px"><span id="topSiswaCount">0</span> ujian dikerjakan</div></div></div></div>
+      </div>
+      <div class="card-custom">
         <div class="card-title"><i class="fas fa-download" style="color:var(--success)"></i> Tools</div>
-        <div class="d-flex gap-2 flex-wrap">
+        <div class="d-flex gap-2 flex-wrap mb-3">
           <button class="btn-primary-custom" onclick="exportUsers()"><i class="fas fa-file-excel me-1"></i> Export Users</button>
           <button class="btn-primary-custom" onclick="exportResults()"><i class="fas fa-file-excel me-1"></i> Export Results</button>
+          <button class="btn-primary-custom" onclick="exportStatsPDF()" style="background:linear-gradient(135deg,#FF6584,#D94766)"><i class="fas fa-file-pdf me-1"></i> Export Laporan PDF</button>
           <button class="btn-primary-custom" onclick="createBackupDB()"><i class="fas fa-database me-1"></i> Backup</button>
+        </div>
+        <div style="background:rgba(14,165,233,0.05);border:1px solid rgba(14,165,233,0.15);border-radius:12px;padding:16px">
+          <div style="font-weight:600;margin-bottom:8px;color:var(--info)"><i class="fas fa-info-circle me-1"></i> Informasi Backup & Restore</div>
+          <ul style="margin:0;padding-left:20px;font-size:0.85rem;color:var(--text-sec);line-height:1.8">
+            <li>Backup membuat salinan lengkap database ke Google Spreadsheet baru.</li>
+            <li>Untuk <strong>restore</strong>: Buka file backup → copy data dari setiap sheet kembali ke spreadsheet utama.</li>
+            <li>Atau gunakan <strong>Version History</strong> di Google Sheets (File → Version history → See version history).</li>
+            <li>Disarankan backup secara berkala, terutama sebelum ujian besar.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -153,7 +170,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     var sessionId=null;
-    var passFailChartObj=null;var roleChartObj=null;
+    var passFailChartObj=null;
 
     google.script.url.getLocation(function(location) {
       sessionId = location.parameter.sessionId || null;
@@ -175,22 +192,41 @@
         document.getElementById('totalSoal').textContent=d.totalSoal;
         document.getElementById('totalUjian').textContent=d.totalUjian;
         document.getElementById('totalHasil').textContent=d.totalHasil;
-        renderPassFailChart(d.passCount||0,d.failCount||0);
-        renderRoleChart(d.roleCounts||{});
       }).getSystemStatistics(sessionId);
+      // Load chart data
+      google.script.run.withSuccessHandler(function(r){
+        if(!r.success||!r.data)return;var d=r.data;
+        renderParticipationChart(d.participation);
+        renderPassFailChart(d.passFail.pass,d.passFail.fail);
+        renderSubjectChart(d.subjectScores);
+        document.getElementById('topGuruName').textContent=d.topGuru.name||'-';
+        document.getElementById('topGuruCount').textContent=d.topGuru.count||0;
+        document.getElementById('topSiswaName').textContent=d.topSiswa.name||'-';
+        document.getElementById('topSiswaCount').textContent=d.topSiswa.count||0;
+      }).getChartData(sessionId);
+    }
+
+    var participationChartObj=null;
+    function renderParticipationChart(data){
+      var ctx=document.getElementById('participationChart').getContext('2d');
+      if(participationChartObj)participationChartObj.destroy();
+      var shortLabels=(data.labels||[]).map(function(d){return d.substring(5);});
+      participationChartObj=new Chart(ctx,{type:'bar',data:{labels:shortLabels,datasets:[{label:'Partisipan',data:data.values||[],backgroundColor:'rgba(108,99,255,0.6)',borderColor:'#6C63FF',borderWidth:1,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6B7280',font:{family:'Poppins',size:11}},grid:{display:false}},y:{beginAtZero:true,ticks:{color:'#6B7280',stepSize:1},grid:{color:'rgba(0,0,0,0.05)'}}}}});
     }
 
     function renderPassFailChart(pass,fail){
       var ctx=document.getElementById('passFailChart').getContext('2d');
       if(passFailChartObj)passFailChartObj.destroy();
-      passFailChartObj=new Chart(ctx,{type:'doughnut',data:{labels:['Lulus','Tidak Lulus'],datasets:[{data:[pass,fail],backgroundColor:['#2CB67D','#FF6B6B'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#A7A9BE',font:{family:'Poppins'}}}}}});
+      passFailChartObj=new Chart(ctx,{type:'doughnut',data:{labels:['Lulus','Tidak Lulus'],datasets:[{data:[pass,fail],backgroundColor:['#2CB67D','#FF6B6B'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#6B7280',font:{family:'Poppins'},padding:16}}}}});
     }
 
-    function renderRoleChart(counts){
-      var ctx=document.getElementById('roleChart').getContext('2d');
-      if(roleChartObj)roleChartObj.destroy();
-      var labels=[];var vals=[];for(var k in counts){labels.push(k);vals.push(counts[k]);}
-      roleChartObj=new Chart(ctx,{type:'bar',data:{labels:labels,datasets:[{label:'Jumlah',data:vals,backgroundColor:['#6C63FF','#2CB67D','#4ECDC4','#FFB347'],borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#A7A9BE'},grid:{display:false}},y:{ticks:{color:'#A7A9BE'},grid:{color:'rgba(255,255,255,0.05)'}}}}});
+    var subjectChartObj=null;
+    function renderSubjectChart(data){
+      var ctx=document.getElementById('subjectChart').getContext('2d');
+      if(subjectChartObj)subjectChartObj.destroy();
+      var colors=['#6C63FF','#2CB67D','#0EA5E9','#F59E0B','#FF6584','#8B5CF6','#EC4899'];
+      var bgColors=(data.labels||[]).map(function(_,i){return colors[i%colors.length];});
+      subjectChartObj=new Chart(ctx,{type:'bar',data:{labels:data.labels||[],datasets:[{label:'Rata-rata Score',data:data.values||[],backgroundColor:bgColors.map(function(c){return c+'99';}),borderColor:bgColors,borderWidth:1,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{color:'#6B7280'},grid:{color:'rgba(0,0,0,0.05)'}},y:{ticks:{color:'#6B7280',font:{family:'Poppins'}},grid:{display:false}}}}});
     }
 
     function loadUsers(){
@@ -221,15 +257,15 @@
     function saveUser(){
       var userId=document.getElementById('editUserId').value;
       var userData={username:document.getElementById('inputUsername').value,password:document.getElementById('inputPassword').value,fullName:document.getElementById('inputFullName').value,email:document.getElementById('inputEmail').value,role:document.getElementById('inputRole').value};
-      Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
-      var cb=function(r){Swal.close();if(r.success){bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();Swal.fire({icon:'success',title:'Berhasil',text:r.message,background:'#1a1a2e',color:'#fff',confirmButtonColor:'#6C63FF'});loadUsers();loadDashboard();}else{Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff',confirmButtonColor:'#6C63FF'});}};
+      Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+      var cb=function(r){Swal.close();if(r.success){bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();Swal.fire({icon:'success',title:'Berhasil',text:r.message,confirmButtonColor:'#6C63FF'});loadUsers();loadDashboard();}else{Swal.fire({icon:'error',title:'Gagal',text:r.message,confirmButtonColor:'#6C63FF'});}};
       if(userId)google.script.run.withSuccessHandler(cb).updateUser(sessionId,userId,userData);
       else google.script.run.withSuccessHandler(cb).createUser(sessionId,userData);
     }
 
     function deleteUserConfirm(id,username){
-      Swal.fire({title:'Hapus User?',text:'User "'+username+'" akan dihapus.',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
-        if(r.isConfirmed)google.script.run.withSuccessHandler(function(res){if(res.success){Swal.fire({icon:'success',title:'Dihapus',background:'#1a1a2e',color:'#fff',confirmButtonColor:'#6C63FF'});loadUsers();loadDashboard();}else Swal.fire({icon:'error',title:'Gagal',text:res.message,background:'#1a1a2e',color:'#fff'});}).deleteUser(sessionId,id);
+      Swal.fire({title:'Hapus User?',text:'User "'+username+'" akan dihapus.',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal'}).then(function(r){
+        if(r.isConfirmed)google.script.run.withSuccessHandler(function(res){if(res.success){Swal.fire({icon:'success',title:'Dihapus',confirmButtonColor:'#6C63FF'});loadUsers();loadDashboard();}else Swal.fire({icon:'error',title:'Gagal',text:res.message});}).deleteUser(sessionId,id);
       });
     }
 
@@ -255,24 +291,37 @@
     }
 
     function exportUsers(){
-      Swal.fire({title:'Mengexport...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
-      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success)Swal.fire({icon:'success',title:'Export Berhasil',html:'<a href="'+r.url+'" target="_blank" style="color:var(--primary)">Buka File</a>',background:'#1a1a2e',color:'#fff'});else Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff'});}).exportUsersToExcel(sessionId);
+      Swal.fire({title:'Mengexport...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success)Swal.fire({icon:'success',title:'Export Berhasil',html:'<a href="'+r.url+'" target="_blank" style="color:var(--primary)">Buka File</a>'});else Swal.fire({icon:'error',title:'Gagal',text:r.message});}).exportUsersToExcel(sessionId);
     }
     function exportResults(){
-      Swal.fire({title:'Mengexport...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
-      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success)Swal.fire({icon:'success',title:'Export Berhasil',html:'<a href="'+r.url+'" target="_blank" style="color:var(--primary)">Buka File</a>',background:'#1a1a2e',color:'#fff'});else Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff'});}).exportResultsToExcel(sessionId);
+      Swal.fire({title:'Mengexport...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success)Swal.fire({icon:'success',title:'Export Berhasil',html:'<a href="'+r.url+'" target="_blank" style="color:var(--primary)">Buka File</a>'});else Swal.fire({icon:'error',title:'Gagal',text:r.message});}).exportResultsToExcel(sessionId);
     }
     function createBackupDB(){
-      Swal.fire({title:'Backup Database?',icon:'question',showCancelButton:true,confirmButtonColor:'#6C63FF',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
-        if(r.isConfirmed){Swal.fire({title:'Membuat backup...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
-          google.script.run.withSuccessHandler(function(res){Swal.close();if(res.success)Swal.fire({icon:'success',title:'Backup Berhasil',html:'<a href="'+res.url+'" target="_blank" style="color:var(--primary)">Buka</a>',background:'#1a1a2e',color:'#fff'});else Swal.fire({icon:'error',title:'Gagal',text:res.message,background:'#1a1a2e',color:'#fff'});}).createBackup(sessionId);}
+      Swal.fire({title:'Backup Database?',icon:'question',showCancelButton:true,confirmButtonColor:'#6C63FF',cancelButtonText:'Batal'}).then(function(r){
+        if(r.isConfirmed){Swal.fire({title:'Membuat backup...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+          google.script.run.withSuccessHandler(function(res){Swal.close();if(res.success)Swal.fire({icon:'success',title:'Backup Berhasil',html:'<a href="'+res.url+'" target="_blank" style="color:var(--primary)">Buka</a>'});else Swal.fire({icon:'error',title:'Gagal',text:res.message});}).createBackup(sessionId);}
       });
     }
 
     function handleLogout(){
-      Swal.fire({title:'Logout?',icon:'question',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
+      Swal.fire({title:'Logout?',icon:'question',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal'}).then(function(r){
         if(r.isConfirmed)google.script.run.withSuccessHandler(function(){google.script.run.withSuccessHandler(function(url){window.open(url+'?page=login','_top');}).getWebAppUrl();}).logout(sessionId);
       });
+    }
+
+    function exportStatsPDF(){
+      Swal.fire({title:'Membuat laporan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+      google.script.run.withSuccessHandler(function(r){
+        Swal.close();
+        if(r.success){
+          var w=window.open('','_blank');
+          w.document.write(r.html);
+          w.document.close();
+          setTimeout(function(){w.print();},500);
+        }else Swal.fire({icon:'error',title:'Gagal',text:r.message});
+      }).exportStatisticsToPDF(sessionId);
     }
 
   </script>

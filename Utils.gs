@@ -62,8 +62,17 @@ function sanitizeInput(input) {
 // DATABASE OPERATIONS
 // ============================================================================
 
+var _cachedSpreadsheet = null;
+
+function getSpreadsheet() {
+  if (!_cachedSpreadsheet) {
+    _cachedSpreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+  }
+  return _cachedSpreadsheet;
+}
+
 function getSheetByName(sheetName) {
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var ss = getSpreadsheet();
   var sheet = ss.getSheetByName(sheetName);
   if (!sheet) {
     throw new Error('Sheet "' + sheetName + '" tidak ditemukan.');

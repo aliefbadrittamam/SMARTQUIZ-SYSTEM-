@@ -9,36 +9,36 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
-    :root{--primary:#6C63FF;--primary-dark:#5A52D5;--accent:#FF6584;--bg:#0F0E17;--text:#FFFFFE;--text-sec:#A7A9BE;--glass-bg:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.12);--success:#2CB67D}
+    :root{--primary:#6C63FF;--primary-dark:#5A52D5;--accent:#FF6584;--bg:#F0F2F5;--text:#1a1a2e;--text-sec:#6B7280;--glass-bg:rgba(255,255,255,0.95);--glass-border:rgba(0,0,0,0.08);--success:#2CB67D}
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:'Poppins',sans-serif;background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
     .bg-animation{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden}
-    .bg-animation .circle{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.4;animation:float 20s infinite ease-in-out}
+    .bg-animation .circle{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.25;animation:float 20s infinite ease-in-out}
     .bg-animation .circle:nth-child(1){width:400px;height:400px;background:var(--primary);top:-100px;left:-100px}
     .bg-animation .circle:nth-child(2){width:300px;height:300px;background:var(--accent);bottom:-80px;right:-80px;animation-delay:-5s}
     .bg-animation .circle:nth-child(3){width:250px;height:250px;background:#4ECDC4;top:50%;left:60%;animation-delay:-10s}
     @keyframes float{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(50px,-50px) scale(1.1)}50%{transform:translate(-30px,30px) scale(0.9)}75%{transform:translate(40px,40px) scale(1.05)}}
     .login-wrapper{position:relative;z-index:1;width:100%;max-width:440px;padding:20px}
-    .login-card{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:24px;padding:48px 40px;box-shadow:0 25px 60px rgba(0,0,0,0.4);transition:transform .3s,box-shadow .3s}
-    .login-card:hover{transform:translateY(-2px);box-shadow:0 30px 70px rgba(0,0,0,0.5)}
+    .login-card{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:24px;padding:48px 40px;box-shadow:0 20px 60px rgba(0,0,0,0.08);transition:transform .3s,box-shadow .3s}
+    .login-card:hover{transform:translateY(-2px);box-shadow:0 25px 70px rgba(0,0,0,0.12)}
     .brand-section{text-align:center;margin-bottom:36px}
-    .brand-icon{width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:20px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:32px;color:white;box-shadow:0 10px 30px rgba(108,99,255,0.3);animation:pulse-icon 3s infinite ease-in-out}
-    @keyframes pulse-icon{0%,100%{box-shadow:0 10px 30px rgba(108,99,255,0.3)}50%{box-shadow:0 10px 40px rgba(108,99,255,0.5)}}
+    .brand-icon{width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:20px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:32px;color:white;box-shadow:0 10px 30px rgba(108,99,255,0.25);animation:pulse-icon 3s infinite ease-in-out}
+    @keyframes pulse-icon{0%,100%{box-shadow:0 10px 30px rgba(108,99,255,0.25)}50%{box-shadow:0 10px 40px rgba(108,99,255,0.4)}}
     .brand-title{font-size:1.6rem;font-weight:700;color:var(--text);letter-spacing:-0.5px}
     .brand-subtitle{font-size:0.85rem;color:var(--text-sec);margin-top:4px}
     .form-group{margin-bottom:20px}
     .form-group label{display:block;font-size:0.82rem;font-weight:500;color:var(--text-sec);margin-bottom:8px}
     .input-wrapper{position:relative}
     .input-wrapper .input-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-sec);font-size:1rem;transition:color .3s}
-    .form-control-custom{width:100%;padding:14px 16px 14px 48px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:14px;color:var(--text);font-family:'Poppins',sans-serif;font-size:0.95rem;transition:all .3s;outline:none}
-    .form-control-custom::placeholder{color:rgba(255,255,255,0.25)}
-    .form-control-custom:focus{border-color:var(--primary);background:rgba(108,99,255,0.08);box-shadow:0 0 0 4px rgba(108,99,255,0.15)}
+    .form-control-custom{width:100%;padding:14px 16px 14px 48px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;color:var(--text);font-family:'Poppins',sans-serif;font-size:0.95rem;transition:all .3s;outline:none}
+    .form-control-custom::placeholder{color:#9CA3AF}
+    .form-control-custom:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(108,99,255,0.1)}
     .password-toggle{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--text-sec);cursor:pointer;font-size:1rem;background:none;border:none;padding:4px}
     .password-toggle:hover{color:var(--primary)}
     .btn-login{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;border-radius:14px;color:white;font-family:'Poppins',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;position:relative;overflow:hidden}
     .btn-login::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transition:left .5s}
     .btn-login:hover::before{left:100%}
-    .btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(108,99,255,0.4)}
+    .btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(108,99,255,0.35)}
     .btn-login:disabled{opacity:0.6;cursor:not-allowed;transform:none}
     .login-footer{text-align:center;margin-top:24px;font-size:0.78rem;color:var(--text-sec)}
     @media(max-width:480px){.login-card{padding:36px 24px;border-radius:20px}.brand-title{font-size:1.4rem}}
@@ -123,7 +123,7 @@
           icon: 'success', title: 'Login Berhasil!',
           text: 'Selamat datang, ' + result.fullName,
           timer: 800, timerProgressBar: true,
-          showConfirmButton: false, background: '#1a1a2e', color: '#fff'
+          showConfirmButton: false
         });
 
         // Redirect after short delay (don't wait for SweetAlert .then)
@@ -139,7 +139,7 @@
     }
 
     function showError(message) {
-      Swal.fire({icon:'error',title:'Login Gagal',text:message,background:'#1a1a2e',color:'#fff',confirmButtonColor:'#6C63FF'});
+      Swal.fire({icon:'error',title:'Login Gagal',text:message,confirmButtonColor:'#6C63FF'});
     }
 
     function setLoading(loading) {

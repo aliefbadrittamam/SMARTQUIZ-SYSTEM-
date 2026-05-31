@@ -9,43 +9,43 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
-    :root{--primary:#6C63FF;--accent:#FF6584;--bg:#0F0E17;--bg-card:rgba(255,255,255,0.05);--text:#FFFFFE;--text-sec:#A7A9BE;--border:rgba(255,255,255,0.1);--success:#2CB67D;--danger:#FF6B6B;--warning:#FFB347;--info:#4ECDC4}
+    :root{--primary:#6C63FF;--accent:#FF6584;--bg:#F0F2F5;--bg-card:#FFFFFF;--text:#1a1a2e;--text-sec:#6B7280;--border:#E5E7EB;--success:#2CB67D;--danger:#FF6B6B;--warning:#F59E0B;--info:#0EA5E9}
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-    .navbar-custom{background:rgba(15,14,23,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+    .navbar-custom{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
     .navbar-brand{font-weight:700;font-size:1.2rem;color:var(--text)!important}.navbar-brand i{color:var(--success);margin-right:8px}
     .nav-link{color:var(--text-sec)!important;font-size:0.9rem;padding:8px 16px!important;border-radius:10px;transition:all .3s}
-    .nav-link:hover,.nav-link.active{color:var(--text)!important;background:rgba(44,182,125,0.15)}
-    .user-badge{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:6px 14px;font-size:0.82rem;color:var(--text-sec)}
+    .nav-link:hover,.nav-link.active{color:var(--success)!important;background:rgba(44,182,125,0.08)}
+    .user-badge{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:6px 14px;font-size:0.82rem;color:var(--text-sec)}
     .main-content{padding:24px 0}
-    .page-title{font-size:1.5rem;font-weight:700;margin-bottom:24px}
-    .card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px}
+    .page-title{font-size:1.5rem;font-weight:700;margin-bottom:24px;color:var(--text)}
+    .card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
     .table-custom{color:var(--text);font-size:0.88rem}
-    .table-custom th{background:rgba(44,182,125,0.1);border-color:var(--border);font-weight:600;padding:12px 16px;white-space:nowrap}
+    .table-custom th{background:rgba(44,182,125,0.06);border-color:var(--border);font-weight:600;padding:12px 16px;white-space:nowrap;color:var(--text)}
     .table-custom td{border-color:var(--border);padding:10px 16px;vertical-align:middle}
-    .table-custom tbody tr:hover{background:rgba(255,255,255,0.03)}
+    .table-custom tbody tr:hover{background:rgba(44,182,125,0.03)}
     .btn-primary-custom{background:linear-gradient(135deg,var(--success),#229963);border:none;color:#fff;padding:8px 20px;border-radius:10px;font-size:0.88rem;font-weight:500;transition:all .3s;cursor:pointer}
-    .btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(44,182,125,0.3);color:#fff}
-    .btn-danger-custom{background:rgba(255,107,107,0.15);border:1px solid rgba(255,107,107,0.3);color:var(--danger);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(44,182,125,0.25);color:#fff}
+    .btn-danger-custom{background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.2);color:var(--danger);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
     .btn-danger-custom:hover{background:var(--danger);color:#fff}
-    .btn-edit{background:rgba(78,205,196,0.15);border:1px solid rgba(78,205,196,0.3);color:var(--info);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-edit{background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.2);color:var(--info);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
     .btn-edit:hover{background:var(--info);color:#fff}
-    .btn-view{background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.3);color:var(--primary);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
+    .btn-view{background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);color:var(--primary);padding:6px 12px;border-radius:8px;font-size:0.82rem;transition:all .3s;cursor:pointer}
     .btn-view:hover{background:var(--primary);color:#fff}
-    .modal-content{background:var(--bg);border:1px solid var(--border);border-radius:16px;color:var(--text)}
+    .modal-content{background:#fff;border:1px solid var(--border);border-radius:16px;color:var(--text)}
     .modal-header,.modal-footer{border-color:var(--border)}
-    .form-control,.form-select{background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;font-size:0.9rem}
-    .form-control:focus,.form-select:focus{background:rgba(44,182,125,0.08);border-color:var(--success);color:var(--text);box-shadow:0 0 0 3px rgba(44,182,125,0.15)}
-    .form-select option{background:#1a1a2e;color:#fff}
-    .form-control::placeholder{color:var(--text-sec)}
+    .form-control,.form-select{background:#fff;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;font-size:0.9rem}
+    .form-control:focus,.form-select:focus{background:#fff;border-color:var(--success);color:var(--text);box-shadow:0 0 0 3px rgba(44,182,125,0.1)}
+    .form-select option{background:#fff;color:var(--text)}
+    .form-control::placeholder{color:#9CA3AF}
     .form-label{font-size:0.85rem;font-weight:500;color:var(--text-sec);margin-bottom:6px}
     .section{display:none}.section.active{display:block}
-    .badge-pass{background:rgba(44,182,125,0.2);color:var(--success);font-size:0.75rem;padding:4px 10px;border-radius:8px}
-    .badge-fail{background:rgba(255,107,107,0.2);color:var(--danger);font-size:0.75rem;padding:4px 10px;border-radius:8px}
-    .stat-mini{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
-    .stat-mini .val{font-size:1.4rem;font-weight:700}.stat-mini .lbl{font-size:0.78rem;color:var(--text-sec);margin-top:4px}
+    .badge-pass{background:rgba(44,182,125,0.1);color:var(--success);font-size:0.75rem;padding:4px 10px;border-radius:8px}
+    .badge-fail{background:rgba(255,107,107,0.1);color:var(--danger);font-size:0.75rem;padding:4px 10px;border-radius:8px}
+    .stat-mini{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+    .stat-mini .val{font-size:1.4rem;font-weight:700;color:var(--text)}.stat-mini .lbl{font-size:0.78rem;color:var(--text-sec);margin-top:4px}
     .filter-bar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
-    .btn-close{filter:invert(1) grayscale(100%) brightness(200%)}
+    .btn-close{filter:none}
     .fade-in{animation:fadeIn .3s ease}
     @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
   </style>
@@ -104,9 +104,25 @@
         <div class="col-md-2 col-4"><div class="stat-mini"><button class="btn-primary-custom btn-sm" onclick="exportCurrentUjian()"><i class="fas fa-download"></i> Export</button><div class="lbl mt-1">Excel</div></div></div>
       </div>
       <div class="card-custom p-0" style="overflow-x:auto">
-        <table class="table table-custom mb-0"><thead><tr><th>Siswa</th><th>Score</th><th>Persentase</th><th>Status</th><th>Pelanggaran</th><th>Waktu</th></tr></thead>
-        <tbody id="hasilTableBody"><tr><td colspan="6" class="text-center py-4" style="color:var(--text-sec)">Pilih ujian terlebih dahulu.</td></tr></tbody></table>
+        <table class="table table-custom mb-0"><thead><tr><th>Siswa</th><th>Score</th><th>Persentase</th><th>Status</th><th>Pelanggaran</th><th>Waktu</th><th>Aksi</th></tr></thead>
+        <tbody id="hasilTableBody"><tr><td colspan="7" class="text-center py-4" style="color:var(--text-sec)">Pilih ujian terlebih dahulu.</td></tr></tbody></table>
       </div>
+    </div>
+    <!-- Detail Jawaban Siswa -->
+    <div id="section-detail" class="section fade-in">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <button class="btn-primary-custom" onclick="showSection('hasil')" style="padding:6px 14px;font-size:0.82rem"><i class="fas fa-arrow-left me-1"></i> Kembali</button>
+        <h2 class="page-title mb-0"><i class="fas fa-clipboard-check me-2" style="color:var(--primary)"></i><span id="detailTitle">Detail Jawaban</span></h2>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="dSiswaName" style="font-size:1rem;color:var(--primary)">-</div><div class="lbl">Siswa</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="dScore" style="color:var(--primary)">0</div><div class="lbl">Score</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="dPct" style="color:var(--info)">0%</div><div class="lbl">Persentase</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="dStatus">-</div><div class="lbl">Status</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><div class="val" id="dViolation" style="color:var(--text-sec)">0</div><div class="lbl">Pelanggaran</div></div></div>
+        <div class="col-md-2 col-4"><div class="stat-mini"><button class="btn-primary-custom btn-sm" onclick="printDetailPDF()"><i class="fas fa-file-pdf"></i> PDF</button><div class="lbl mt-1">Export</div></div></div>
+      </div>
+      <div id="detailSoalList"></div>
     </div>
   </div>
   <!-- Soal Modal -->
@@ -169,7 +185,7 @@
       document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active')});
       document.getElementById('section-'+name).classList.add('active');
       if(event&&event.target){var link=event.target.closest('.nav-link');if(link)link.classList.add('active');}
-      if(name==='soal')loadSoal();if(name==='ujian')loadUjian();if(name==='hasil')loadUjianFilter();
+      if(name==='soal')loadSoal();if(name==='ujian')loadUjian();if(name==='hasil')loadUjianFilter();if(name==='detail'){};
     }
 
     function loadSoal(){
@@ -204,15 +220,15 @@
     function saveSoal(){
       var id=document.getElementById('editSoalId').value;
       var data={questionText:document.getElementById('inputQuestion').value,optionA:document.getElementById('inputOptA').value,optionB:document.getElementById('inputOptB').value,optionC:document.getElementById('inputOptC').value,optionD:document.getElementById('inputOptD').value,optionE:document.getElementById('inputOptE').value,correctAnswer:document.getElementById('inputCorrect').value,subject:document.getElementById('inputSubject').value,difficultyLevel:document.getElementById('inputDifficulty').value,points:document.getElementById('inputPoints').value};
-      Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
-      var cb=function(r){Swal.close();if(r.success){bootstrap.Modal.getInstance(document.getElementById('soalModal')).hide();Swal.fire({icon:'success',title:'Berhasil',text:r.message,background:'#1a1a2e',color:'#fff',confirmButtonColor:'#2CB67D'});loadSoal();}else Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff'});};
+      Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+      var cb=function(r){Swal.close();if(r.success){bootstrap.Modal.getInstance(document.getElementById('soalModal')).hide();Swal.fire({icon:'success',title:'Berhasil',text:r.message,confirmButtonColor:'#2CB67D'});loadSoal();}else Swal.fire({icon:'error',title:'Gagal',text:r.message});};
       if(id)google.script.run.withSuccessHandler(cb).updateSoal(sessionId,id,data);
       else google.script.run.withSuccessHandler(cb).createSoal(sessionId,data);
     }
 
     function deleteSoalConfirm(id){
-      Swal.fire({title:'Hapus Soal?',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
-        if(r.isConfirmed)google.script.run.withSuccessHandler(function(res){if(res.success){Swal.fire({icon:'success',title:'Dihapus',background:'#1a1a2e',color:'#fff'});loadSoal();}else Swal.fire({icon:'error',title:'Gagal',text:res.message,background:'#1a1a2e',color:'#fff'});}).deleteSoal(sessionId,id);
+      Swal.fire({title:'Hapus Soal?',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal'}).then(function(r){
+        if(r.isConfirmed)google.script.run.withSuccessHandler(function(res){if(res.success){Swal.fire({icon:'success',title:'Dihapus'});loadSoal();}else Swal.fire({icon:'error',title:'Gagal',text:res.message});}).deleteSoal(sessionId,id);
       });
     }
 
@@ -246,15 +262,15 @@
     function saveUjian(){
       var checkboxes=document.querySelectorAll('.soal-cb:checked');var selectedSoal=[];
       for(var i=0;i<checkboxes.length;i++)selectedSoal.push(checkboxes[i].value);
-      if(selectedSoal.length===0){Swal.fire({icon:'warning',title:'Pilih minimal 1 soal',background:'#1a1a2e',color:'#fff'});return;}
+      if(selectedSoal.length===0){Swal.fire({icon:'warning',title:'Pilih minimal 1 soal'});return;}
       var data={title:document.getElementById('inputUjianTitle').value,description:document.getElementById('inputUjianDesc').value,startDatetime:document.getElementById('inputStartDate').value,endDatetime:document.getElementById('inputEndDate').value,durationMinutes:document.getElementById('inputDuration').value,passingScorePercentage:document.getElementById('inputKKM').value,soalIds:selectedSoal,randomOrder:document.getElementById('inputRandom').checked,antiCheatEnabled:document.getElementById('inputAntiCheat').checked};
-      Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
-      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success){bootstrap.Modal.getInstance(document.getElementById('ujianModal')).hide();Swal.fire({icon:'success',title:'Berhasil',text:r.message,background:'#1a1a2e',color:'#fff',confirmButtonColor:'#2CB67D'});loadUjian();}else Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff'});}).createUjian(sessionId,data);
+      Swal.fire({title:'Menyimpan...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success){bootstrap.Modal.getInstance(document.getElementById('ujianModal')).hide();Swal.fire({icon:'success',title:'Berhasil',text:r.message,confirmButtonColor:'#2CB67D'});loadUjian();}else Swal.fire({icon:'error',title:'Gagal',text:r.message});}).createUjian(sessionId,data);
     }
 
     function deleteUjianConfirm(id){
-      Swal.fire({title:'Hapus Ujian?',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
-        if(r.isConfirmed)google.script.run.withSuccessHandler(function(res){if(res.success){Swal.fire({icon:'success',title:'Dihapus',background:'#1a1a2e',color:'#fff'});loadUjian();}else Swal.fire({icon:'error',title:'Gagal',text:res.message,background:'#1a1a2e',color:'#fff'});}).deleteUjian(sessionId,id);
+      Swal.fire({title:'Hapus Ujian?',icon:'warning',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal'}).then(function(r){
+        if(r.isConfirmed)google.script.run.withSuccessHandler(function(res){if(res.success){Swal.fire({icon:'success',title:'Dihapus'});loadUjian();}else Swal.fire({icon:'error',title:'Gagal',text:res.message});}).deleteUjian(sessionId,id);
       });
     }
 
@@ -276,21 +292,80 @@
         var tbody=document.getElementById('hasilTableBody');
         if(!r.data||r.data.length===0){tbody.innerHTML='<tr><td colspan="6" class="text-center py-4" style="color:var(--text-sec)">Belum ada hasil.</td></tr>';return;}
         var html='';for(var i=0;i<r.data.length;i++){var h=r.data[i];var sc=h.passFailStatus==='Pass'?'badge-pass':'badge-fail';
-          html+='<tr><td><strong>'+h.siswaName+'</strong><br><small style="color:var(--text-sec)">'+h.siswaUsername+'</small></td><td>'+h.score+'</td><td>'+h.percentage+'%</td><td><span class="'+sc+'">'+h.passFailStatus+'</span></td><td>'+(h.violationCount>0?'<span style="color:var(--danger)">'+h.violationCount+'</span>':'0')+'</td><td style="font-size:0.8rem">'+(h.submitTime?new Date(h.submitTime).toLocaleString('id-ID'):'-')+'</td></tr>';
+          html+='<tr><td><strong>'+h.siswaName+'</strong><br><small style="color:var(--text-sec)">'+h.siswaUsername+'</small></td><td>'+h.score+'</td><td>'+h.percentage+'%</td><td><span class="'+sc+'">'+h.passFailStatus+'</span></td><td>'+(h.violationCount>0?'<span style="color:var(--danger)">'+h.violationCount+'</span>':'0')+'</td><td style="font-size:0.8rem">'+(h.submitTime?new Date(h.submitTime).toLocaleString('id-ID'):'-')+'</td><td><button class="btn-view" onclick="viewDetailAnswers(\''+h.id+'\')"><i class="fas fa-eye me-1"></i>Detail</button></td></tr>';
         }tbody.innerHTML=html;
       }).getHasilByUjian(sessionId,ujianId);
     }
 
     function exportCurrentUjian(){
       var ujianId=document.getElementById('filterUjian').value;if(!ujianId)return;
-      Swal.fire({title:'Mengexport...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()},background:'#1a1a2e',color:'#fff'});
-      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success)Swal.fire({icon:'success',title:'Export Berhasil',html:'<a href="'+r.url+'" target="_blank" style="color:var(--success)">Buka File</a>',background:'#1a1a2e',color:'#fff'});else Swal.fire({icon:'error',title:'Gagal',text:r.message,background:'#1a1a2e',color:'#fff'});}).exportHasilToExcel(sessionId,ujianId);
+      Swal.fire({title:'Mengexport...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+      google.script.run.withSuccessHandler(function(r){Swal.close();if(r.success)Swal.fire({icon:'success',title:'Export Berhasil',html:'<a href="'+r.url+'" target="_blank" style="color:var(--success)">Buka File</a>'});else Swal.fire({icon:'error',title:'Gagal',text:r.message});}).exportHasilToExcel(sessionId,ujianId);
     }
 
     function handleLogout(){
-      Swal.fire({title:'Logout?',icon:'question',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal',background:'#1a1a2e',color:'#fff'}).then(function(r){
+      Swal.fire({title:'Logout?',icon:'question',showCancelButton:true,confirmButtonColor:'#FF6B6B',cancelButtonText:'Batal'}).then(function(r){
         if(r.isConfirmed)google.script.run.withSuccessHandler(function(){google.script.run.withSuccessHandler(function(url){window.open(url+'?page=login','_top');}).getWebAppUrl();}).logout(sessionId);
       });
+    }
+
+    var currentDetailData=null;
+    function viewDetailAnswers(hasilId){
+      document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
+      document.getElementById('section-detail').classList.add('active');
+      document.getElementById('detailSoalList').innerHTML='<div class="text-center py-5" style="color:var(--text-sec)"><i class="fas fa-spinner fa-spin fa-2x mb-3"></i><p>Memuat detail...</p></div>';
+      google.script.run.withSuccessHandler(function(r){
+        if(!r.success){document.getElementById('detailSoalList').innerHTML='<div class="text-center py-5" style="color:var(--danger)">'+r.message+'</div>';return;}
+        var d=r.data;currentDetailData=d;
+        document.getElementById('detailTitle').textContent=d.ujianTitle+' - Jawaban '+d.siswaName;
+        document.getElementById('dSiswaName').textContent=d.siswaName;
+        document.getElementById('dScore').textContent=d.score;
+        document.getElementById('dPct').textContent=d.percentage+'%';
+        var statusEl=document.getElementById('dStatus');
+        statusEl.textContent=d.passFailStatus;statusEl.style.color=d.passFailStatus==='Pass'?'var(--success)':'var(--danger)';
+        document.getElementById('dViolation').textContent=d.violationCount;
+        if(d.violationCount>0)document.getElementById('dViolation').style.color='var(--danger)';
+        var html='';
+        for(var i=0;i<d.details.length;i++){var q=d.details[i];
+          var borderColor=q.isCorrect?'var(--success)':'var(--danger)';
+          var icon=q.isCorrect?'<i class="fas fa-check-circle" style="color:var(--success)"></i>':'<i class="fas fa-times-circle" style="color:var(--danger)"></i>';
+          html+='<div class="card-custom" style="border-left:4px solid '+borderColor+'"><div class="d-flex justify-content-between align-items-center mb-2"><strong style="color:var(--primary)">Soal '+q.no+'</strong>'+icon+'</div><p style="margin-bottom:12px;line-height:1.6">'+q.questionText+'</p>';
+          var opts=['A','B','C','D','E'];var fields=['optionA','optionB','optionC','optionD','optionE'];
+          for(var o=0;o<opts.length;o++){
+            if(!q[fields[o]])continue;
+            var isStudent=q.studentAnswer===opts[o];var isCorrect=q.correctAnswer===opts[o];
+            var bg='transparent';var txtColor='var(--text)';var badge='';
+            if(isCorrect){bg='rgba(44,182,125,0.08)';txtColor='var(--success)';badge=' <span style="font-size:0.7rem;background:rgba(44,182,125,0.15);color:var(--success);padding:2px 8px;border-radius:6px;margin-left:8px">Benar</span>';}
+            if(isStudent&&!isCorrect){bg='rgba(255,107,107,0.08)';txtColor='var(--danger)';badge=' <span style="font-size:0.7rem;background:rgba(255,107,107,0.1);color:var(--danger);padding:2px 8px;border-radius:6px;margin-left:8px">Jawaban Siswa</span>';}
+            html+='<div style="padding:8px 12px;margin-bottom:4px;border-radius:8px;background:'+bg+';color:'+txtColor+'"><strong>'+opts[o]+'.</strong> '+q[fields[o]]+badge+'</div>';
+          }
+          html+='</div>';
+        }
+        document.getElementById('detailSoalList').innerHTML=html;
+      }).getDetailedAnswers(sessionId,hasilId);
+    }
+
+    function printDetailPDF(){
+      if(!currentDetailData)return;
+      var d=currentDetailData;
+      var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Detail Jawaban</title>'+
+        '<style>body{font-family:Arial,sans-serif;padding:30px;color:#333;font-size:12px}'+
+        'h1{color:#6C63FF;border-bottom:2px solid #6C63FF;padding-bottom:8px;font-size:18px}'+
+        '.info{margin:12px 0;display:flex;gap:24px;flex-wrap:wrap;font-size:13px}'+
+        '.soal{border:1px solid #ddd;border-radius:8px;padding:12px;margin:8px 0;page-break-inside:avoid}'+
+        '.soal.correct{border-left:4px solid #2CB67D}.soal.wrong{border-left:4px solid #FF6B6B}'+
+        '.opt{padding:4px 8px;margin:2px 0;border-radius:4px}.opt.correct-opt{background:#d4edda;color:#155724}'+
+        '.opt.wrong-opt{background:#f8d7da;color:#721c24}'+
+        '@media print{body{padding:15px}}</style></head><body>'+
+        '<h1>Detail Jawaban - '+d.ujianTitle+'</h1>'+
+        '<div class="info"><strong>Siswa:</strong> '+d.siswaName+' | <strong>Score:</strong> '+d.score+' ('+d.percentage+'%) | <strong>Status:</strong> '+d.passFailStatus+' | <strong>Pelanggaran:</strong> '+d.violationCount+'</div>';
+      for(var i=0;i<d.details.length;i++){var q=d.details[i];
+        html+='<div class="soal '+(q.isCorrect?'correct':'wrong')+'"><strong>Soal '+q.no+'</strong> '+(q.isCorrect?'✓':'✗')+'<br>'+q.questionText+'<br>';
+        var opts=['A','B','C','D','E'];var fields=['optionA','optionB','optionC','optionD','optionE'];
+        for(var o=0;o<opts.length;o++){if(!q[fields[o]])continue;var cls='';if(q.correctAnswer===opts[o])cls='correct-opt';if(q.studentAnswer===opts[o]&&!q.isCorrect&&q.correctAnswer!==opts[o])cls='wrong-opt';html+='<div class="opt '+cls+'">'+opts[o]+'. '+q[fields[o]]+'</div>';}
+        html+='</div>';}
+      html+='<p style="margin-top:20px;color:#888;font-size:11px">Generated by Smart Quiz System</p></body></html>';
+      var w=window.open('','_blank');w.document.write(html);w.document.close();setTimeout(function(){w.print();},500);
     }
 
   </script>

@@ -5,21 +5,23 @@
 
 function getAvailableUjian(sessionId) {
   try {
-    var auth = checkAuthorization(sessionId, ROLES.SISWA);
-    if (!auth.authorized) return { success: false, data: [], message: auth.message };
     var session = validateSession(sessionId);
-    var ujianSheet = getSheetByName(SHEET_NAMES.UJIAN);
-    var ujianData = ujianSheet.getDataRange().getValues();
-    var hasilSheet = getSheetByName(SHEET_NAMES.HASIL);
-    var hasilData = hasilSheet.getDataRange().getValues();
-    var usersSheet = getSheetByName(SHEET_NAMES.USERS);
-    var usersData = usersSheet.getDataRange().getValues();
+    if (!session.valid || session.role !== ROLES.SISWA) {
+      return { success: false, data: [], message: 'Not authorized' };
+    }
+    // Single spreadsheet open, batch read all needed sheets
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var ujianData = ss.getSheetByName(SHEET_NAMES.UJIAN).getDataRange().getValues();
+    var hasilData = ss.getSheetByName(SHEET_NAMES.HASIL).getDataRange().getValues();
+    var usersData = ss.getSheetByName(SHEET_NAMES.USERS).getDataRange().getValues();
+    // Build guru name map
     var guruMap = {};
     for (var u = 1; u < usersData.length; u++) { guruMap[usersData[u][0]] = usersData[u][3]; }
+    // Build completed/in-progress maps
     var completedMap = {};
     var inProgressMap = {};
     for (var h = 1; h < hasilData.length; h++) {
-      if (hasilData[h][1] === session.userId) {
+      if (String(hasilData[h][1]) === String(session.userId)) {
         var key = String(hasilData[h][2]);
         if (hasilData[h][9]) { completedMap[key] = true; }
         else { inProgressMap[key] = hasilData[h][0]; }
@@ -29,6 +31,7 @@ function getAvailableUjian(sessionId) {
     var ujianList = [];
     for (var i = 1; i < ujianData.length; i++) {
       var row = ujianData[i];
+      if (!row[0]) continue;
       var ujianId = String(row[0]);
       var soalIds = row[8] ? String(row[8]).split(',') : [];
       var status = 'available';
@@ -36,28 +39,29 @@ function getAvailableUjian(sessionId) {
       if (completedMap[ujianId]) { status = 'completed'; }
       else if (inProgressMap[ujianId]) { status = 'in_progress'; hasilId = inProgressMap[ujianId]; }
       else {
-        if (row[5]) {
-          var endDate = new Date(row[5]);
-          if (now > endDate) status = 'expired';
-        }
-        if (row[4]) {
-          var startDate = new Date(row[4]);
-          if (now < startDate) status = 'not_started';
-        }
+        if (row[5]) { var endDate = new Date(row[5]); if (now > endDate) status = 'expired'; }
+        if (row[4]) { var startDate = new Date(row[4]); if (now < startDate) status = 'not_started'; }
       }
+      // Convert ALL values to safe serializable types (no Date objects!)
       ujianList.push({
-        id: ujianId, title: row[2], description: row[3],
-        startDatetime: row[4], endDatetime: row[5],
-        durationMinutes: row[6], passingScorePercentage: row[7],
-        soalCount: soalIds.length, guruName: guruMap[row[1]] || 'Guru',
+        id: String(ujianId),
+        title: String(row[2] || ''),
+        description: String(row[3] || ''),
+        startDatetime: row[4] ? String(row[4]) : '',
+        endDatetime: row[5] ? String(row[5]) : '',
+        durationMinutes: Number(row[6]) || 0,
+        passingScorePercentage: Number(row[7]) || 60,
+        soalCount: soalIds.length,
+        guruName: String(guruMap[row[1]] || 'Guru'),
         antiCheatEnabled: row[10] === 'TRUE' || row[10] === true,
-        status: status, hasilId: hasilId
+        status: String(status),
+        hasilId: hasilId ? String(hasilId) : null
       });
     }
     return { success: true, data: ujianList };
   } catch (error) {
     Logger.log('Error in getAvailableUjian: ' + error.toString());
-    return { success: false, data: [] };
+    return { success: false, data: [], message: String(error) };
   }
 }
 
@@ -74,7 +78,7 @@ function startUjian(sessionId, ujianId) {
     var hasilSheet = getSheetByName(SHEET_NAMES.HASIL);
     var hasilData = hasilSheet.getDataRange().getValues();
     for (var h = 1; h < hasilData.length; h++) {
-      if (hasilData[h][1] === session.userId && String(hasilData[h][2]) === String(ujianId)) {
+      if (String(hasilData[h][1]) === String(session.userId) && String(hasilData[h][2]) === String(ujianId)) {
         if (hasilData[h][9]) return { success: false, message: 'Anda sudah menyelesaikan ujian ini.' };
         // Resume existing
         var existingSoalIds = String(ujianRow[8]).split(',');
@@ -224,24 +228,137 @@ function getHasilSiswa(sessionId) {
     var auth = checkAuthorization(sessionId, ROLES.SISWA);
     if (!auth.authorized) return { success: false, data: [] };
     var session = validateSession(sessionId);
-    var hasilSheet = getSheetByName(SHEET_NAMES.HASIL);
-    var hasilData = hasilSheet.getDataRange().getValues();
-    var ujianSheet = getSheetByName(SHEET_NAMES.UJIAN);
-    var ujianData = ujianSheet.getDataRange().getValues();
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var hasilData = ss.getSheetByName(SHEET_NAMES.HASIL).getDataRange().getValues();
+    var ujianData = ss.getSheetByName(SHEET_NAMES.UJIAN).getDataRange().getValues();
     var ujianMap = {};
-    for (var j = 1; j < ujianData.length; j++) { ujianMap[ujianData[j][0]] = ujianData[j][2]; }
+    for (var j = 1; j < ujianData.length; j++) { ujianMap[String(ujianData[j][0])] = String(ujianData[j][2] || ''); }
     var results = [];
     for (var i = 1; i < hasilData.length; i++) {
       var row = hasilData[i];
-      if (row[1] !== session.userId || !row[9]) continue;
+      if (String(row[1]) !== String(session.userId) || !row[9]) continue;
       results.push({
-        id: row[0], ujianTitle: ujianMap[row[2]] || 'Ujian',
-        score: row[4], percentage: row[5], passFailStatus: row[6],
-        violationCount: row[7], submitTime: row[9]
+        id: String(row[0]), ujianId: String(row[2] || ''), ujianTitle: String(ujianMap[String(row[2])] || 'Ujian'),
+        score: Number(row[4]) || 0, percentage: Number(row[5]) || 0, passFailStatus: String(row[6] || ''),
+        violationCount: Number(row[7]) || 0, submitTime: row[9] ? String(row[9]) : ''
       });
     }
     return { success: true, data: results };
   } catch (error) {
     return { success: false, data: [] };
+  }
+}
+
+function getDetailedHasil(sessionId, hasilId) {
+  try {
+    var auth = checkAuthorization(sessionId, ROLES.SISWA);
+    if (!auth.authorized) return { success: false, message: auth.message };
+    var session = validateSession(sessionId);
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var hasilSheet = ss.getSheetByName(SHEET_NAMES.HASIL);
+    var result = findRowById(hasilSheet, hasilId);
+    if (!result.found) return { success: false, message: 'Hasil tidak ditemukan.' };
+    var hasilRow = result.data;
+    
+    // Verify ownership! Siswa should only see their own results
+    if (String(hasilRow[1]) !== String(session.userId)) {
+      return { success: false, message: 'Anda tidak diizinkan melihat detail hasil ini.' };
+    }
+    
+    // Get ujian to find soal IDs
+    var ujianData = ss.getSheetByName(SHEET_NAMES.UJIAN).getDataRange().getValues();
+    var ujianTitle = '';
+    var soalIds = [];
+    for (var u = 1; u < ujianData.length; u++) {
+      if (String(ujianData[u][0]) === String(hasilRow[2])) {
+        ujianTitle = String(ujianData[u][2] || '');
+        soalIds = ujianData[u][8] ? String(ujianData[u][8]).split(',') : [];
+        break;
+      }
+    }
+    // Get soal data
+    var soalData = ss.getSheetByName(SHEET_NAMES.SOAL).getDataRange().getValues();
+    var soalMap = {};
+    for (var s = 1; s < soalData.length; s++) {
+      soalMap[String(soalData[s][0])] = {
+        questionText: String(soalData[s][2] || ''),
+        optionA: String(soalData[s][3] || ''), optionB: String(soalData[s][4] || ''),
+        optionC: String(soalData[s][5] || ''), optionD: String(soalData[s][6] || ''),
+        optionE: String(soalData[s][7] || ''), correctAnswer: String(soalData[s][8] || '')
+      };
+    }
+    // Parse student answers
+    var studentAnswers = {};
+    try { studentAnswers = hasilRow[3] ? JSON.parse(hasilRow[3]) : {}; } catch (e) {}
+    // Build detailed result
+    var details = [];
+    for (var q = 0; q < soalIds.length; q++) {
+      var sid = soalIds[q].trim();
+      if (!sid) continue;
+      var soal = soalMap[sid];
+      if (!soal) continue;
+      var studentAns = String(studentAnswers[sid] || '');
+      details.push({
+        no: q + 1, questionText: soal.questionText,
+        optionA: soal.optionA, optionB: soal.optionB, optionC: soal.optionC,
+        optionD: soal.optionD, optionE: soal.optionE,
+        studentAnswer: studentAns, correctAnswer: soal.correctAnswer,
+        isCorrect: studentAns === soal.correctAnswer
+      });
+    }
+    var payload = {
+      success: true, data: {
+        ujianTitle: ujianTitle, score: Number(hasilRow[4]) || 0,
+        percentage: Number(hasilRow[5]) || 0, passFailStatus: String(hasilRow[6] || ''),
+        violationCount: Number(hasilRow[7]) || 0, details: details
+      }
+    };
+    return JSON.parse(JSON.stringify(payload));
+  } catch (error) {
+    Logger.log('Error in getDetailedHasil: ' + error.toString());
+    return { success: false, message: 'Gagal memuat detail.' };
+  }
+}
+
+function generateExamCard(sessionId, ujianId) {
+  try {
+    var session = validateSession(sessionId);
+    if (!session.valid) return { success: false, message: 'Tidak terautentikasi.' };
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var usersData = ss.getSheetByName(SHEET_NAMES.USERS).getDataRange().getValues();
+    var ujianData = ss.getSheetByName(SHEET_NAMES.UJIAN).getDataRange().getValues();
+    var siswaName = '', siswaUsername = '';
+    for (var u = 1; u < usersData.length; u++) {
+      if (String(usersData[u][0]) === String(session.userId)) {
+        siswaName = String(usersData[u][3] || '');
+        siswaUsername = String(usersData[u][1] || '');
+        break;
+      }
+    }
+    var ujianInfo = null;
+    for (var j = 1; j < ujianData.length; j++) {
+      if (String(ujianData[j][0]) === String(ujianId)) {
+        ujianInfo = {
+          title: String(ujianData[j][2] || ''), description: String(ujianData[j][3] || ''),
+          startDatetime: ujianData[j][4] ? String(ujianData[j][4]) : '',
+          endDatetime: ujianData[j][5] ? String(ujianData[j][5]) : '',
+          durationMinutes: Number(ujianData[j][6]) || 0
+        };
+        break;
+      }
+    }
+    if (!ujianInfo) return { success: false, message: 'Ujian tidak ditemukan.' };
+    return {
+      success: true, data: {
+        siswaName: siswaName, siswaUsername: siswaUsername, siswaId: session.userId,
+        ujianId: String(ujianId), ujianTitle: ujianInfo.title,
+        startDatetime: ujianInfo.startDatetime, endDatetime: ujianInfo.endDatetime,
+        durationMinutes: ujianInfo.durationMinutes,
+        qrData: session.userId + '|' + String(ujianId)
+      }
+    };
+  } catch (error) {
+    Logger.log('Error in generateExamCard: ' + error.toString());
+    return { success: false, message: 'Gagal generate kartu ujian.' };
   }
 }

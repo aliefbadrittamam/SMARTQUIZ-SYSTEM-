@@ -111,9 +111,9 @@ function createErrorPage(title, message) {
   var html = '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + title + '</title>' +
-    '<style>body{font-family:Poppins,sans-serif;background:#0F0E17;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}' +
-    '.card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:48px;text-align:center;max-width:400px}' +
-    'h1{color:#FF6B6B;margin-bottom:16px}p{color:#A7A9BE}</style></head>' +
+    '<style>body{font-family:Poppins,sans-serif;background:#F0F2F5;color:#1a1a2e;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}' +
+    '.card{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:48px;text-align:center;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,0.06)}' +
+    'h1{color:#FF6B6B;margin-bottom:16px}p{color:#6B7280}</style></head>' +
     '<body><div class="card"><h1>' + title + '</h1><p>' + message + '</p></div></body></html>';
   return HtmlService.createHtmlOutput(html)
     .setTitle(title)
